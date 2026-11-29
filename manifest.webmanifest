@@ -1,9 +1,14 @@
 {
+  "id": "./",
   "name": "Xinglish",
   "short_name": "Xinglish",
+  "description": "Free English speaking coach with Kannada and Hindi help",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
+  "orientation": "portrait",
+  "categories": ["education"],
+  "lang": "en",
   "theme_color": "#1E1147",
   "background_color": "#1E1147",
   "icons": [
@@ -11,7 +16,35 @@
       "src": "xinglish-logo.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
+    },
+    {
+      "src": "xinglish-logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Start lessons",
+      "url": "./?tab=starter",
+      "icons": [{ "src": "xinglish-logo.png", "sizes": "512x512", "type": "image/png" }]
+    },
+    {
+      "name": "Talk practice",
+      "url": "./?tab=talk",
+      "icons": [{ "src": "xinglish-logo.png", "sizes": "512x512", "type": "image/png" }]
+    },
+    {
+      "name": "Shadowing",
+      "url": "./?tab=shadow",
+      "icons": [{ "src": "xinglish-logo.png", "sizes": "512x512", "type": "image/png" }]
+    },
+    {
+      "name": "My phrases",
+      "url": "./?tab=phrases",
+      "icons": [{ "src": "xinglish-logo.png", "sizes": "512x512", "type": "image/png" }]
     }
   ]
 }
