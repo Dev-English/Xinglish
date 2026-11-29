@@ -81,6 +81,7 @@
   }
   function words(s) { return String(s).toLowerCase().replace(/[^a-z0-9' ]+/g, " ").split(/\s+/).filter(Boolean); }
   function matches(target, heard) {
+    if (window.XSCORE) return window.XSCORE(target, heard).ok;
     var t = words(target), h = words(heard), set = {};
     h.forEach(function (w) { set[w] = 1; });
     if (!t.length || !h.length) return false;
@@ -153,10 +154,29 @@
     if (micB) micB.onclick = function () {
       try { speechSynthesis.cancel(); } catch (e) {}
       micB.disabled = true; fb.className = "x-st-fb"; fb.textContent = "🎤 …"; act();
+      var SRC = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (window.XSCORE && SRC) {
+        var r, fired = false;
+        var fin = function (results, err) {
+          if (fired) return; fired = true; micB.disabled = false;
+          if (!results) { fb.className = "x-st-fb no"; fb.innerHTML = H(u.tryAgain) + (err === "not-allowed" || err === "service-not-allowed" ? ' <small style="font-weight:400;color:var(--x-ink2)">Mic is blocked. Allow the mic and try again.</small>' : ""); return; }
+          var x = window.XSCORE(ph.en, results);
+          if (x.ok) { good(); fb.insertAdjacentHTML("beforeend", ' <small style="font-weight:400;color:var(--x-ink2)">We heard: “' + esc(x.heard) + "”</small>"); return; }
+          fb.className = "x-st-fb";
+          fb.innerHTML = window.XSCORE.html(x, { extra: '<p class="x-xs-note">' + H(u.tryAgain) + "</p>" });
+        };
+        try { r = new SRC(); r.lang = "en-IN"; r.maxAlternatives = 3; r.interimResults = false; r.continuous = false; }
+        catch (e) { fin(null, "start"); return; }
+        r.onresult = function (e) { fin(e.results, null); };
+        r.onerror = function (e) { fin(null, e.error || "error"); };
+        r.onend = function () { fin(null, "no-speech"); };
+        try { r.start(); } catch (e) { fin(null, "start"); }
+        return;
+      }
       Z.listen({ onEnd: function (text, err) {
         micB.disabled = false;
         if (text && matches(ph.en, text)) return good();
-        if (err && !text) { fb.className = "x-st-fb no"; fb.innerHTML = H(u.tryAgain); $("#st-said").hidden = false; return; }
+        if (err && !text) { fb.className = "x-st-fb no"; fb.innerHTML = H(u.tryAgain); return; }
         fb.className = "x-st-fb no"; fb.innerHTML = H(u.tryAgain) + (text ? ' <small style="font-weight:400;color:var(--x-ink2)">“' + esc(text) + "”</small>" : "");
       } });
     };

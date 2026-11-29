@@ -715,6 +715,11 @@
           heard.textContent = "We heard: “" + said.trim() + "”";
           res.innerHTML = '<div class="x-sh-res"><div class="x-sh-ring" role="img" aria-label="Score ' + score + ' percent"><svg width="110" height="110" viewBox="0 0 110 110"><defs><linearGradient id="x-sh-g"><stop offset="0" stop-color="#7B3CFF"/><stop offset="1" stop-color="#FF4D7E"/></linearGradient></defs><circle class="bg" cx="55" cy="55" r="46"/><circle class="fg" cx="55" cy="55" r="46" stroke-dasharray="' + C + '" stroke-dashoffset="' + C + '"/></svg><b>' + score + "%</b></div>" +
             '<div class="x-sh-words">' + tw.map(function (w, i) { return '<span class="x-sh-w ' + (hit[i] || !tn[i] ? "ok" : "miss") + '" style="--i:' + i + '">' + esc(w) + "</span>"; }).join("") + "</div></div>" +
+            (function () {
+              var band = score >= 90 ? (!window.XSCORE || window.XSCORE(target, said).ok ? "great" : "almost") : score >= 70 ? "almost" : "retry";
+              var lab = { great: "Great ✓", almost: "Almost — check the red words", retry: "Try again" }[band];
+              return '<div class="x-xs x-xs--' + band + '"><p class="x-xs-v">' + lab + '</p><p class="x-xs-heard">We heard: “' + esc(said.trim()) + "”</p></div>";
+            })() +
             (S.key && missed.length ? '<div class="x-row" style="margin-top:14px"><button class="x-btn x-btn--ghost" id="sh-explain">💡 Explain</button></div><div class="x-sh-tips" id="sh-tips" aria-live="polite"></div>' : "");
           requestAnimationFrame(function () { requestAnimationFrame(function () { var fg = res.querySelector(".fg"); if (fg) fg.style.strokeDashoffset = C * (1 - score / 100); }); });
           if (S.stats) { if (!Array.isArray(S.stats.shadow)) S.stats.shadow = []; S.stats.shadow.push(score); }
@@ -1252,7 +1257,7 @@
   .z2-week{display:flex;gap:8px;margin-left:auto}
   .z2-week span{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;border:1px solid var(--x-line);font:var(--type-small);color:var(--x-ink2)}
   .z2-week span.on{background:var(--x-grad);border-color:transparent;color:#fff;font-weight:600}
-  .x-segs li.z2-go{cursor:pointer;min-height:var(--tap);align-items:center}
+  .x-segs li.z2-go{cursor:pointer;box-sizing:border-box;min-height:48px;align-items:center}
   .x-segs li.z2-go span:last-child::after{content:" →";opacity:.7}
   .z2-mis p{margin:6px 0}
   .z2-mis s{color:var(--x-c)} .z2-mis ins{color:#7CE3A6;text-decoration:none;font-weight:600}
@@ -1519,6 +1524,8 @@
 <script src="starter-data.js"></script>
 <script src="starter.js"></script>
 <script src="deeplink.js"></script>
+<script src="features-a.js"></script>
+<script src="features-b.js"></script>
 
 </body>
 </html>
