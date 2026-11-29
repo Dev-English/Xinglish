@@ -1,6 +1,6 @@
 /* Xinglish service worker: network-first, so updates show immediately; cache is the offline fallback. */
 var CACHE = "xinglish-v1";
-var FILES = ["./", "index.html", "data.js", "hark.css", "hark-hero.css", "hark.js", "xinglish-logo.png", "manifest.webmanifest"];
+var FILES = ["./", "index.html", "data.js", "hark.css", "hark-hero.css", "hark.js", "xinglish-logo.png", "manifest.webmanifest", "starter-data.js", "starter.js"];
 
 self.addEventListener("install", function (e) {
   e.waitUntil(
