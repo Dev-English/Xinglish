@@ -22,7 +22,7 @@
     <style>
       :root{--x-v:#7B3CFF;--x-c:#FF4D7E;--x-a:#FFB23F;--x-ink:#F6F2FF;--x-ink2:#C9BFEA;--x-glass:rgba(255,255,255,.07);--x-line:rgba(255,255,255,.14);--x-grad:linear-gradient(120deg,var(--x-v),var(--x-c) 55%,var(--x-a));--x-spring:cubic-bezier(.34,1.56,.64,1)}
       html,body{background:#120B2E}
-      body.x-app{min-height:100vh;margin:0;color:var(--x-ink);font-family:var(--sans);background:linear-gradient(160deg,#120B2E,#1E1147 60%,#160D38);background-attachment:fixed;overflow-x:hidden}
+      body.x-app{min-height:100vh;margin:0;color:var(--x-ink);font-family:var(--sans);background:linear-gradient(160deg,#120B2E,#1E1147 60%,#160D38);background-attachment:fixed;overflow-x:clip}
       body.x-big{font-size:118%}
       body.x-big .x-card p,body.x-big .x-card li{font-size:17px}
       .x-orbs{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
@@ -321,7 +321,7 @@
 
   /* tabs */
   function renderTabs() {
-    $("#x-tabs").innerHTML = TABS.map(function (t) { return '<button class="x-tab" role="tab" data-tab="' + t[0] + '" aria-selected="' + (S.current === t[0]) + '">' + t[2] + " " + t[1] + "</button>"; }).join("");
+    $("#x-tabs").innerHTML = TABS.map(function (t) { return '<button class="x-tab" role="tab" data-tab="' + t[0] + '" aria-selected="' + (S.current === t[0]) + '"><span class="x-tab-ic" aria-hidden="true">' + t[2] + '</span><span class="x-tab-lb">' + t[1] + "</span></button>"; }).join("");
   }
   $("#x-tabs").addEventListener("click", function (e) { var b = e.target.closest("[data-tab]"); if (b) Z.showTab(b.dataset.tab); });
   Z.showTab = function (id) {
@@ -1225,7 +1225,8 @@
 
 <style>
   /* v2 layout fixes */
-  html,body{overflow-x:clip}
+  /* clip (not hidden) on both, so body never becomes its own scroll container and the viewport scrolls */
+  html,body,body.x-app{overflow-x:clip;overflow-y:visible;height:auto}
   .x-wrap,.x-panel,.x-panel>*,.x-card,.x-grid>*{min-width:0}
   .page>.x-wrap{width:100%;max-width:100%;box-sizing:border-box}
   .x-panel{width:100%;max-width:100%}
@@ -1253,6 +1254,18 @@
   .z2-hf[aria-pressed="true"]{background:var(--x-grad);border-color:transparent;font-weight:600}
   .z2-cs textarea{width:100%;min-height:80px;margin-top:10px;box-sizing:border-box;padding:10px 12px;border-radius:var(--r-s);border:1px solid var(--x-line);background:rgba(255,255,255,.06);color:var(--x-ink);font:var(--type-body)}
   .z2-cmp{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+  /* mobile: scrolling, bottom tab bar, week row */
+  .x-tab-ic{margin-right:.3em}
+  @media (max-width:640px){
+    body.x-app{background-attachment:scroll}
+    .x-wrap{padding-bottom:calc(110px + env(safe-area-inset-bottom,0px))}
+    .x-tabs{left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom,0px));gap:2px;padding:4px;overflow:hidden;border-radius:var(--r-l);background:rgba(30,17,71,.92)}
+    .x-tab{flex:1 1 0;min-width:0;min-height:54px;padding:4px 2px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border-radius:var(--r-m);font:var(--type-caption);line-height:1.1;text-align:center;white-space:normal;overflow-wrap:anywhere}
+    .x-tab-ic{margin:0;font-size:18px;line-height:1}
+    .x-tab-lb{display:block;max-width:100%}
+    .z2-week{width:100%;margin-left:0;gap:4px;justify-content:space-between}
+    .z2-week span{flex:1 1 0;min-width:0;width:auto;max-width:34px;height:auto;aspect-ratio:1}
+  }
 </style>
 <script>
 /* Xinglish v2: streak, mistake bank, hands-free talk, own situations, record & compare, smarter review */
