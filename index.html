@@ -1,0 +1,1408 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Xinglish · Free English speaking coach</title>
+    <link rel="icon" type="image/png" href="xinglish-logo.png" />
+    <meta name="theme-color" content="#120B2E" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Xinglish" />
+    <link rel="apple-touch-icon" href="xinglish-logo.png" />
+    <meta name="description" content="Xinglish: free English speaking coach for everyone, with an AI partner, pronunciation practice and explanations in your language." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400&display=swap"
+    />
+    <link rel="stylesheet" href="hark.css" />
+    <link rel="stylesheet" href="hark-hero.css" />
+    <style>
+      :root{--x-v:#7B3CFF;--x-c:#FF4D7E;--x-a:#FFB23F;--x-ink:#F6F2FF;--x-ink2:#C9BFEA;--x-glass:rgba(255,255,255,.07);--x-line:rgba(255,255,255,.14);--x-grad:linear-gradient(120deg,var(--x-v),var(--x-c) 55%,var(--x-a));--x-spring:cubic-bezier(.34,1.56,.64,1)}
+      html,body{background:#120B2E}
+      body.x-app{min-height:100vh;margin:0;color:var(--x-ink);font-family:var(--sans);background:linear-gradient(160deg,#120B2E,#1E1147 60%,#160D38);background-attachment:fixed;overflow-x:hidden}
+      body.x-big{font-size:118%}
+      body.x-big .x-card p,body.x-big .x-card li{font-size:17px}
+      .x-orbs{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+      .x-orb{position:absolute;border-radius:50%;filter:blur(8px);opacity:.55;animation:x-float 18s ease-in-out infinite alternate}
+      .x-orb:nth-child(1){width:340px;height:340px;left:-80px;top:8%;background:radial-gradient(circle at 30% 30%,#b38bff,var(--x-v) 45%,transparent 70%)}
+      .x-orb:nth-child(2){width:280px;height:280px;right:-60px;top:40%;background:radial-gradient(circle at 30% 30%,#ff9db8,var(--x-c) 45%,transparent 70%);animation-duration:23s}
+      .x-orb:nth-child(3){width:220px;height:220px;left:35%;bottom:-60px;background:radial-gradient(circle at 30% 30%,#ffe0a6,var(--x-a) 45%,transparent 70%);animation-duration:27s}
+      @keyframes x-float{to{transform:translate3d(60px,-80px,0) scale(1.15)}}
+      .x-wrap{position:relative;z-index:1;max-width:1040px;margin:0 auto;padding:0 18px 120px}
+      .x-top{display:flex;align-items:center;gap:10px;padding:14px 0}
+      .x-top img{width:42px;height:42px}
+      .x-word{font-weight:600;font-size:24px;letter-spacing:-.02em;background:linear-gradient(90deg,#b38bff,var(--x-c),var(--x-a),#b38bff);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:#FFD9E4;-webkit-text-fill-color:transparent;animation:x-shim 6s linear infinite}
+      @keyframes x-shim{to{background-position:300% 0}}
+      .x-gear{margin-left:auto}
+      .x-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;border:0;border-radius:var(--r-pill);font:var(--type-label);font-weight:600;color:#fff;background:var(--x-grad);box-shadow:0 8px 24px rgba(123,60,255,.35),inset 0 1px 0 rgba(255,255,255,.35);cursor:pointer;transition:transform var(--dur-quick) var(--x-spring);text-decoration:none}
+      .x-btn:active{transform:scale(.92,.86)}
+      .x-btn--ghost{background:#2A1A63;color:#fff;border:1px solid var(--x-line);box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
+      .x-btn--icon{width:48px;padding:0;font-size:22px}
+      .x-tabs{position:sticky;top:0;z-index:5;display:flex;gap:6px;overflow-x:auto;padding:8px;margin-bottom:18px;border-radius:var(--r-pill);background:rgba(30,17,71,.6);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid var(--x-line);scrollbar-width:none}
+      .x-tab{flex:0 0 auto;min-height:44px;padding:0 16px;border:0;border-radius:var(--r-pill);background:transparent;color:var(--x-ink2);font:var(--type-label);cursor:pointer;transition:transform var(--dur-quick) var(--x-spring)}
+      .x-tab:active{transform:scale(.9)}
+      .x-tab[aria-selected="true"]{background:var(--x-grad);color:#fff;font-weight:600}
+      @media (max-width:640px){.x-tabs{position:fixed;top:auto;bottom:10px;left:10px;right:10px;margin:0}}
+      .x-panel{perspective:1200px}
+      .x-in{animation:x-panel .55s var(--x-spring) both}
+      @keyframes x-panel{from{opacity:0;transform:translate3d(30px,10px,-80px) rotateY(-10deg)}}
+      .x-grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+      .x-card{position:relative;padding:22px;border-radius:var(--r-l);background:linear-gradient(160deg,rgba(255,255,255,.11),rgba(255,255,255,.04));border:1px solid var(--x-line);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 2px 6px rgba(0,0,0,.25),0 24px 48px rgba(8,3,30,.45);transform-style:preserve-3d;transition:transform .4s var(--ease-out)}
+      .x-card h2,.x-card h3{margin:0 0 8px;color:var(--x-ink)}
+      .x-card p{color:var(--x-ink2);margin:0 0 12px}
+      .x-eyebrow{font:var(--type-tag);text-transform:uppercase;letter-spacing:.08em;color:var(--x-a);margin:0 0 6px}
+      .x-hero{padding:30px 24px;margin-bottom:16px}
+      .x-hero h1{font-size:clamp(30px,6vw,52px);line-height:1.05;letter-spacing:-.03em;margin:0 0 10px}
+      .x-splash .x-word{background:none;color:#fff;-webkit-text-fill-color:#fff;text-shadow:0 0 24px rgba(255,77,126,.7),0 0 6px rgba(123,60,255,.8)}
+      .x-kin span span{display:inline-block;opacity:0;transform:translateY(.6em) rotate(12deg);animation:x-rise .7s var(--x-spring) forwards;animation-delay:calc(var(--i)*28ms)}
+      @keyframes x-rise{to{opacity:1;transform:none}}
+      .x-rot{display:inline-block;background:var(--x-grad);-webkit-background-clip:text;background-clip:text;color:#FFD9E4;-webkit-text-fill-color:transparent;animation:x-flip .6s var(--x-spring)}
+      @keyframes x-flip{from{opacity:0;transform:rotateX(90deg) translateY(.3em)}}
+      .x-ringbox{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+      .x-ring{position:relative;width:170px;height:170px;flex:none}
+      .x-ring svg{transform:rotate(-90deg)}
+      .x-ring circle{fill:none;stroke-width:12}
+      .x-ring .x-bg{stroke:rgba(255,255,255,.1)}
+      .x-ring .x-fg{stroke:url(#x-g);stroke-linecap:round;transition:stroke-dashoffset .9s var(--ease-out)}
+      .x-ring b{position:absolute;inset:0;display:grid;place-items:center;font:var(--type-figure);font-variant-numeric:tabular-nums}
+      .x-segs{list-style:none;padding:0;margin:0 0 14px;display:grid;gap:6px}
+      .x-segs li{display:flex;justify-content:space-between;gap:10px;padding:8px 12px;border-radius:var(--r-s);background:#241653;color:var(--x-ink2);font:var(--type-small)}
+      .x-segs li.is-on{background:#4A2A9E;color:#fff;font-weight:600}
+      .x-segs li.is-done{text-decoration:line-through;opacity:.6}
+      .x-stats{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));margin:16px 0}
+      .x-stat{padding:18px}
+      .x-stat b{display:block;font:var(--type-display);font-size:38px;background:var(--x-grad);-webkit-background-clip:text;background-clip:text;color:#FFD9E4;-webkit-text-fill-color:transparent}
+      .x-stat span{color:var(--x-ink2);font:var(--type-small)}
+      .x-phrase{font-size:24px;font-weight:600;margin:0 0 6px;color:#fff}
+      .x-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+      .x-over{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:20px;background:linear-gradient(160deg,#120B2E,#1E1147);overflow:auto}
+      .x-over[hidden]{display:none}
+      .x-splash img{width:150px;animation:x-pop 1.1s var(--x-spring) both}
+      @keyframes x-pop{from{opacity:0;transform:perspective(600px) rotateY(-540deg) scale(.2)}}
+      .x-spark{position:absolute;width:12px;height:12px;border-radius:50%;background:var(--x-a);box-shadow:0 0 24px 8px var(--x-a);animation:x-spark 1s .8s ease-out both}
+      @keyframes x-spark{from{opacity:1;transform:scale(.2)}to{opacity:0;transform:scale(6)}}
+      .x-splash .x-word{font-size:48px;display:block;text-align:center;margin-top:12px}
+      .x-onb{width:min(860px,100%)}
+      .x-choices{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));margin:18px 0}
+      .x-choice{min-height:96px;padding:18px;text-align:left;color:var(--x-ink);cursor:pointer;font:inherit}
+      .x-choice[aria-pressed="true"]{border-color:var(--x-c);box-shadow:0 0 0 2px var(--x-c),0 24px 48px rgba(255,77,126,.3)}
+      .x-choice .x-emo{font-size:34px;display:block;margin-bottom:6px;transform:translateZ(30px)}
+      .x-choice small{display:block;color:var(--x-ink2);margin-top:4px}
+      .x-drawer{position:fixed;top:0;right:0;bottom:0;z-index:30;width:min(440px,100%);overflow:auto;padding:22px;background:rgba(24,14,58,.92);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border-left:1px solid var(--x-line);transform:translateX(105%);transition:transform .45s var(--x-spring)}
+      .x-drawer.is-open{transform:none}
+      .x-drawer label{display:block;font:var(--type-small);color:var(--x-ink2);margin:14px 0 6px}
+      .x-drawer select,.x-drawer input,.x-drawer textarea{width:100%;min-height:46px;box-sizing:border-box;padding:10px 12px;border-radius:var(--r-s);border:1px solid var(--x-line);background:rgba(255,255,255,.06);color:var(--x-ink);font:var(--type-body)}
+      .x-drawer option{background:#1E1147}
+      .x-drawer textarea{min-height:80px;font:var(--type-caption);font-family:monospace}
+      .x-drawer hr{border:0;border-top:1px solid var(--x-line);margin:20px 0}
+      .x-drawer a{color:var(--x-a);display:inline-flex;align-items:center;min-height:44px}
+      .x-warn{font:var(--type-caption);color:var(--x-a)}
+      .x-msg{font:var(--type-small);margin-top:8px;color:var(--x-ink2)}
+      .x-toast{position:fixed;left:50%;bottom:90px;z-index:40;transform:translateX(-50%);padding:12px 18px;border-radius:var(--r-pill);background:var(--x-grad);color:#fff;font:var(--type-label);opacity:0;transition:opacity .3s}
+      .x-toast.is-on{opacity:1}
+      .x-soon{text-align:center;padding:48px 24px}
+      .x-soon .x-emo{font-size:56px;display:inline-block;animation:x-bob 3s ease-in-out infinite}
+      @keyframes x-bob{50%{transform:translateY(-10px) rotate(-6deg)}}
+      @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.x-kin span span{opacity:1;transform:none}}
+    </style>
+  </head>
+  <body class="x-app">
+    <div class="x-orbs" aria-hidden="true"><i class="x-orb"></i><i class="x-orb"></i><i class="x-orb"></i></div>
+    <div class="page" id="top">
+      <div class="x-wrap">
+        <header class="x-top">
+          <img src="xinglish-logo.png" alt="Xinglish logo" />
+          <span class="x-word">Xinglish</span>
+          <button class="x-btn x-btn--ghost x-btn--icon x-gear" id="x-gear" aria-label="Settings">⚙</button>
+        </header>
+        <nav class="x-tabs" id="x-tabs" role="tablist" aria-label="Sections"></nav>
+        <main class="x-panel" id="x-panel"></main>
+      </div>
+    </div>
+
+    <div class="x-over x-splash" id="x-splash">
+      <div style="position:relative;display:grid;place-items:center">
+        <span class="x-spark"></span>
+        <img src="xinglish-logo.png" alt="" />
+        <span class="x-word x-kin" id="x-splash-word"></span>
+      </div>
+    </div>
+
+    <div class="x-over" id="x-onb" hidden><div class="x-onb" id="x-onb-body"></div></div>
+
+    <aside class="x-drawer" id="x-drawer" aria-label="Settings" aria-hidden="true"></aside>
+    <div class="x-toast" id="x-toast" role="status"></div>
+
+    <script src="data.js"></script>
+    <script>
+(function () {
+  var D = window.FLUENT_DATA || { profiles: [], levels: [], scenarios: {}, phrases: {} };
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
+  var LANGS = [["English","English"],["Hindi","हिन्दी"],["Kannada","ಕನ್ನಡ"],["Tamil","தமிழ்"],["Telugu","తెలుగు"],["Malayalam","മലയാളം"],["Marathi","मराठी"],["Bengali","বাংলা"],["Gujarati","ગુજરાતી"],["Punjabi","ਪੰਜਾਬੀ"],["Urdu","اردو"],["Odia","ଓଡ଼ିଆ"],["Assamese","অসমীয়া"],["Spanish","Español"],["Arabic","العربية"],["French","Français"],["Portuguese","Português"],["Chinese","中文"],["Japanese","日本語"],["Korean","한국어"],["Indonesian","Bahasa Indonesia"],["Vietnamese","Tiếng Việt"],["Russian","Русский"]];
+  var CFG = window.XINGLISH_CONFIG || {};
+  var SERVER = !!CFG.apiUrl;
+  var PROVIDERS = {
+    server: { name: "Xinglish AI", url: CFG.apiUrl || "", model: "server", keys: "" },
+    groq: { name: "Groq", url: "https://api.groq.com/openai/v1/chat/completions", model: "openai/gpt-oss-20b", keys: "https://console.groq.com/keys" },
+    gemini: { name: "Gemini", url: "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions", model: "gemini-3.8-flash", keys: "https://aistudio.google.com/apikey" }
+  };
+  var TABS = [
+    ["today", "Today", "☀️", ""],
+    ["talk", "Talk", "💬", "Role-play real conversations with an AI partner who corrects you gently, in your language."],
+    ["shadow", "Shadow", "🎧", "Listen to a line, repeat it right after, and get a score for rhythm and clarity."],
+    ["sixty", "60-sec", "⏱️", "Speak on a topic for one minute, then see your fillers, pace and a better version."],
+    ["phrases", "Phrases", "✨", "Everyday phrases for your life, with meanings in your language and a save button."],
+    ["why", "Why Xinglish", "💜", "How Xinglish compares with paid apps, and why speaking daily works."]
+  ];
+  var Z = window.Z = {
+    data: D, langs: LANGS, providers: PROVIDERS, tabs: {},
+    state: {
+      profile: null, level: null, lang: "English", big: false,
+      provider: "groq", key: "", models: { groq: PROVIDERS.groq.model, gemini: PROVIDERS.gemini.model },
+      stats: { days: [], seconds: 0, saved: [], shadow: [] },
+      session: { elapsed: 0, running: false }, current: "today"
+    }
+  };
+  var S = Z.state;
+  /* device storage (installed app): restore saved progress, never the key */
+  Z.STORE = "xinglish.v1";
+  try { if (!localStorage.getItem(Z.STORE) && localStorage.getItem("zinglish.v1")) { localStorage.setItem(Z.STORE, localStorage.getItem("zinglish.v1")); localStorage.removeItem("zinglish.v1"); } } catch (e) {}
+  try {
+    var saved = JSON.parse(localStorage.getItem(Z.STORE) || "null");
+    if (saved) {
+      ["profile","level","lang","big","provider","llm","voice","rate","models","stats","notebook","nbSeeded","mistakes","handsFree"].forEach(function (k) { if (k in saved) S[k] = saved[k]; });
+      if (saved.session) S.session = { elapsed: saved.session.elapsed || 0, running: false };
+    }
+  } catch (e) {}
+  if (SERVER) { S.provider = "server"; S.key = "server"; }
+  else if (S.provider === "server") S.provider = "groq";
+  Z.persist = function () {
+    try { var c = JSON.parse(JSON.stringify(S)); delete c.key; if (c.session) c.session.running = false; localStorage.setItem(Z.STORE, JSON.stringify(c)); } catch (e) {}
+  };
+  setInterval(Z.persist, 5000);
+  document.addEventListener("visibilitychange", function () { if (document.visibilityState === "hidden") Z.persist(); });
+  window.addEventListener("pagehide", Z.persist);
+  Z.esc = esc;
+  Z.today = function () { var d = new Date(); return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate(); };
+  Z.dayIndex = function () { return Math.floor(Date.now() / 864e5); };
+  Z.profile = function () { return (D.profiles || []).filter(function (p) { return p.id === S.profile; })[0] || null; };
+  Z.toast = function (t) { var el = $("#x-toast"); el.textContent = t; el.classList.add("is-on"); clearTimeout(Z._tt); Z._tt = setTimeout(function () { el.classList.remove("is-on"); }, 2200); };
+  Z.kin = function (text) { var i = 0; return String(text).split(" ").map(function (w) { return '<span style="display:inline-block;white-space:nowrap">' + Array.from(w).map(function (ch) { return '<span style="--i:' + (i++) + '">' + esc(ch) + "</span>"; }).join("") + "</span>"; }).join(" "); };
+  Z.langNote = function () { return "Explain feedback, reasons and meanings in " + S.lang + "; keep English examples in English."; };
+  Z.markDay = function () { var t = Z.today(); if (S.stats.days.indexOf(t) < 0) S.stats.days.push(t); };
+
+  /* speech out */
+  var voice = null;
+  var FEMALE = /female|woman|neerja|heera|veena|isha|lekha|kalpana|swara|aditi|raveena|priya|ananya|kajal|samantha|karen|moira|tessa|serena|kate|zira|aria|jenny|sonia|libby|natasha|google uk english female|google us english/i;
+  var MALE = /\bmale\b|prabhat|ravi|rishi|hemant|madhur|daniel|alex|fred|david|mark|guy|ryan|thomas|arthur|google uk english male/i;
+  Z.VOICE_PRESETS = [["in-f", "Indian English · Female (recommended)"], ["in-m", "Indian English · Male"], ["gb-f", "British English · Female"], ["us-f", "American English · Female"]];
+  Z.allVoices = function () { try { return (speechSynthesis.getVoices() || []).filter(function (v) { return /^en/i.test(v.lang); }); } catch (e) { return []; } };
+  function isF(v) { return FEMALE.test(v.name) && !/\bmale\b/i.test(v.name.replace(/female/i, "")); }
+  function isM(v) { return MALE.test(v.name) && !/female/i.test(v.name); }
+  function pickVoice() {
+    try {
+      var vs = Z.allVoices(), pref = S.voice || "in-f", want = pref.slice(0, 2), sex = pref.slice(3);
+      voice = null;
+      if (pref.indexOf("name:") === 0) voice = vs.filter(function (v) { return v.name === pref.slice(5); })[0] || null;
+      if (!voice) {
+        var lang = { "in": "en-IN", "gb": "en-GB", "us": "en-US" }[want] || "en-IN";
+        var same = vs.filter(function (v) { return (v.lang || "").replace("_", "-").toLowerCase() === lang.toLowerCase(); });
+        var bySex = function (list) { return list.filter(sex === "m" ? isM : isF); };
+        // natural/online voices first (e.g. Microsoft Neerja Online (Natural))
+        var rank = function (list) { return list.sort(function (a, b) { return (/natural|online|enhanced|premium/i.test(b.name) ? 1 : 0) - (/natural|online|enhanced|premium/i.test(a.name) ? 1 : 0); }); };
+        voice = rank(bySex(same))[0] || (sex !== "m" ? rank(same.filter(function (v) { return !isM(v); }))[0] : null) || rank(same)[0]
+          || (sex !== "m" ? rank(bySex(vs.filter(function (v) { return /en-GB|en-US/i.test(v.lang.replace("_", "-")); })))[0] : null)
+          || vs[0] || null;
+      }
+    } catch (e) { voice = null; }
+  }
+  Z.pickVoice = pickVoice;
+  try { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; } catch (e) {}
+  Z.speak = function (text, rate) {
+    try {
+      if (!("speechSynthesis" in window)) { Z.toast("Speech is not available in this browser"); return false; }
+      speechSynthesis.cancel();
+      var u = new SpeechSynthesisUtterance(text);
+      if (voice) { u.voice = voice; u.lang = voice.lang; } else u.lang = "en-IN";
+      u.rate = (rate || 0.95) * (S.rate || 1);
+      speechSynthesis.speak(u);
+      return true;
+    } catch (e) { Z.toast("Could not play speech"); return false; }
+  };
+
+  /* speech in */
+  Z.canListen = function () { return !!(window.SpeechRecognition || window.webkitSpeechRecognition); };
+  Z.listen = function (o) {
+    o = o || {};
+    var R = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!R) { if (o.onEnd) o.onEnd("", "not-available"); Z.toast("Mic speech recognition is not available here. Try Chrome or Edge."); return { stop: function () {} }; }
+    var rec, final = "";
+    try {
+      rec = new R();
+      rec.lang = "en-IN"; rec.continuous = !!o.continuous; rec.interimResults = true;
+      rec.onresult = function (e) {
+        var interim = "";
+        for (var i = e.resultIndex; i < e.results.length; i++) { var t = e.results[i][0].transcript; if (e.results[i].isFinal) final += t + " "; else interim += t; }
+        if (o.onText) o.onText((final + interim).trim(), final.trim());
+      };
+      rec.onerror = function (e) { if (o.onEnd) { o.onEnd(final.trim(), e.error || "error"); o.onEnd = null; } };
+      rec.onend = function () { if (o.onEnd) { o.onEnd(final.trim(), null); o.onEnd = null; } };
+      rec.start();
+    } catch (e) { if (o.onEnd) o.onEnd("", "start-failed"); return { stop: function () {} }; }
+    return { stop: function () { try { rec.stop(); } catch (e) {} } };
+  };
+
+  /* AI */
+  Z.parseJSON = function (txt) {
+    var t = String(txt || "").replace(/```(?:json)?/gi, "").trim();
+    try { return JSON.parse(t); } catch (e) {}
+    var a = t.indexOf("{"), b = t.lastIndexOf("}");
+    if (a >= 0 && b > a) { try { return JSON.parse(t.slice(a, b + 1)); } catch (e) {} }
+    a = t.indexOf("["); b = t.lastIndexOf("]");
+    if (a >= 0 && b > a) { try { return JSON.parse(t.slice(a, b + 1)); } catch (e) {} }
+    return null;
+  };
+  Z.ai = function (messages, opt) {
+    opt = opt || {};
+    var p = PROVIDERS[S.provider] || PROVIDERS.groq;
+    if (S.provider === "server") {
+      return fetch(p.url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ provider: S.llm || CFG.defaultLLM || "groq", messages: messages, json: !!opt.json, temperature: opt.temperature == null ? 0.6 : opt.temperature }) })
+        .then(function (res) {
+          return res.text().then(function (t) {
+            var j = null; try { j = JSON.parse(t); } catch (e) {}
+            if (!res.ok) {
+              if (res.status === 429) throw new Error((j && j.error) || "You've reached today's free AI limit. Try again a bit later.");
+              throw new Error((j && j.error) || ("Xinglish AI error " + res.status));
+            }
+            var content = (j && j.content) || "";
+            if (opt.json) { var o = Z.parseJSON(content); if (!o) throw new Error("The AI reply was not valid JSON. Try again."); return o; }
+            return content;
+          });
+        }, function (e) { throw new Error("Could not reach Xinglish AI. Check your internet connection."); });
+    }
+    if (!S.key) return Promise.reject(new Error("No API key yet. Open Settings and paste your free " + p.name + " key."));
+    var body = { model: S.models[S.provider] || p.model, messages: messages, temperature: opt.temperature == null ? 0.6 : opt.temperature };
+    if (opt.json) body.response_format = { type: "json_object" };
+    var r;
+    try {
+      r = fetch(p.url, { method: "POST", headers: { "Content-Type": "application/json", Authorization: "Bearer " + S.key }, body: JSON.stringify(body) });
+    } catch (e) { return Promise.reject(new Error("Network blocked: " + e.message)); }
+    return r.then(function (res) {
+      return res.text().then(function (t) {
+        if (!res.ok) {
+          var m = ""; try { var j = JSON.parse(t); m = (j.error && (j.error.message || j.error)) || (j[0] && j[0].error && j[0].error.message) || ""; } catch (e) {}
+          if (res.status === 401 || res.status === 403) throw new Error("Key not accepted (" + res.status + "). Check you pasted the full " + p.name + " key.");
+          if (res.status === 429) throw new Error("Too many requests or free limit reached. Wait a minute and try again.");
+          if (res.status === 404) throw new Error("Model not found. Check the model name in Settings.");
+          throw new Error(p.name + " error " + res.status + (m ? ": " + m : ""));
+        }
+        var j2 = JSON.parse(t), content = j2.choices && j2.choices[0] && j2.choices[0].message && j2.choices[0].message.content || "";
+        if (opt.json) { var o = Z.parseJSON(content); if (!o) throw new Error("The AI reply was not valid JSON. Try again."); return o; }
+        return content;
+      });
+    }, function (e) { throw new Error("Could not reach " + p.name + ". Check your connection. (" + e.message + ")"); });
+  };
+
+  /* 3D tilt */
+  var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  document.addEventListener("pointermove", function (e) {
+    if (reduce || e.pointerType === "touch") return;
+    var c = e.target.closest && e.target.closest(".x-tilt");
+    document.querySelectorAll(".x-tilt.is-tilt").forEach(function (n) { if (n !== c) { n.style.transform = ""; n.classList.remove("is-tilt"); } });
+    if (!c) return;
+    var r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+    c.classList.add("is-tilt");
+    c.style.transform = "perspective(900px) rotateX(" + (-y * 7).toFixed(2) + "deg) rotateY(" + (x * 9).toFixed(2) + "deg) translateZ(6px)";
+  });
+
+  /* tabs */
+  function renderTabs() {
+    $("#x-tabs").innerHTML = TABS.map(function (t) { return '<button class="x-tab" role="tab" data-tab="' + t[0] + '" aria-selected="' + (S.current === t[0]) + '">' + t[2] + " " + t[1] + "</button>"; }).join("");
+  }
+  $("#x-tabs").addEventListener("click", function (e) { var b = e.target.closest("[data-tab]"); if (b) Z.showTab(b.dataset.tab); });
+  Z.showTab = function (id) {
+    S.current = id; renderTabs();
+    var el = $("#x-panel"); el.innerHTML = ""; el.classList.remove("x-in"); void el.offsetWidth; el.classList.add("x-in");
+    var t = Z.tabs[id];
+    try {
+      if (t && t.render) t.render(el);
+      else { var m = TABS.filter(function (x) { return x[0] === id; })[0] || TABS[0]; el.innerHTML = '<section class="x-card x-tilt x-soon"><span class="x-emo">' + m[2] + '</span><p class="x-eyebrow">' + esc(m[1]) + '</p><h2 class="x-kin">' + Z.kin("Coming in the next update") + "</h2><p>" + esc(m[3]) + '</p><button class="x-btn" data-tab-go="today">Back to Today</button></section>'; }
+    } catch (e) { el.innerHTML = '<section class="x-card"><h2>Something went wrong</h2><p>' + esc(e.message) + "</p></section>"; }
+    window.scrollTo(0, 0);
+  };
+  document.addEventListener("click", function (e) { var g = e.target.closest("[data-tab-go]"); if (g) Z.showTab(g.dataset.tabGo); });
+
+  /* TODAY */
+  var SEGS = [["Listen", "Hear natural English"], ["Shadow", "Repeat right after"], ["Speak", "Talk on your own"], ["Phrases", "Learn and use new lines"]];
+  var TOTAL = 1200;
+  Z.phraseOfDay = function () {
+    var ph = D.phrases || {}, pool = (ph.common || []).concat(ph[S.profile] || []);
+    return pool.length ? pool[Z.dayIndex() % pool.length] : null;
+  };
+  Z.scenarioOfDay = function () {
+    var sc = D.scenarios || {}, pool = (sc[S.profile] || []).length ? sc[S.profile] : sc.common || [];
+    return pool.length ? pool[Z.dayIndex() % pool.length] : null;
+  };
+  function greet() { var h = new Date().getHours(); return h < 12 ? "Good morning" : h < 17 ? "Good afternoon" : "Good evening"; }
+  function fmt(s) { s = Math.max(0, Math.round(s)); return Math.floor(s / 60) + ":" + ("0" + (s % 60)).slice(-2); }
+  function avgShadow() { var a = S.stats.shadow; return a.length ? Math.round(a.reduce(function (x, y) { return x + y; }, 0) / a.length) : 0; }
+  function updateRing() {
+    var fg = $("#x-ring-fg"); if (!fg) return;
+    var e = S.session.elapsed, C = 2 * Math.PI * 74, seg = Math.min(3, Math.floor(e / 300));
+    fg.style.strokeDashoffset = C * (1 - e / TOTAL);
+    $("#x-ring-t").textContent = e >= TOTAL ? "Done!" : fmt(300 - (e % 300));
+    $("#x-seg-now").textContent = e >= TOTAL ? "Session complete. Brilliant work!" : "Now: " + SEGS[seg][0] + " · " + SEGS[seg][1];
+    document.querySelectorAll(".x-segs li").forEach(function (li, i) { li.className = e >= (i + 1) * 300 ? "is-done" : i === seg && e < TOTAL ? "is-on" : ""; });
+    $("#x-start").textContent = S.session.running ? "Pause" : e > 0 && e < TOTAL ? "Resume" : e >= TOTAL ? "Start again" : "Start session";
+  }
+  setInterval(function () {
+    if (!S.session.running) return;
+    S.session.elapsed++; S.stats.seconds++;
+    if (S.session.elapsed % 300 === 0 && S.session.elapsed < TOTAL) Z.toast("Next: " + SEGS[S.session.elapsed / 300][0]);
+    if (S.session.elapsed >= TOTAL) { S.session.running = false; Z.toast("20 minutes done! 🎉"); }
+    updateRing();
+  }, 1000);
+  function countUp(el) {
+    var to = +el.dataset.to, t0 = performance.now(), d = reduce ? 1 : 900;
+    (function f(now) { var k = Math.min(1, (now - t0) / d); el.textContent = Math.round(to * (1 - Math.pow(1 - k, 3))) + (el.dataset.suf || ""); if (k < 1) requestAnimationFrame(f); })(t0);
+  }
+  var rotTimer;
+  Z.tabs.today = {
+    render: function (el) {
+      var p = Z.profile(), ph = Z.phraseOfDay(), sc = Z.scenarioOfDay(), C = 2 * Math.PI * 74;
+      var saved = ph && S.stats.saved.indexOf(ph.phrase) >= 0;
+      el.innerHTML =
+        '<section class="x-card x-tilt x-hero"><p class="x-eyebrow">' + esc((p ? p.emoji + " " + p.name : "Welcome") + (S.level ? " · " + S.level : "")) + '</p>' +
+        '<h1 class="x-kin">' + Z.kin(greet() + "!") + '</h1><h2 style="font-size:clamp(22px,4vw,32px);margin:0 0 10px"><span class="x-rot" id="x-rot">Speak</span> with confidence.</h2>' +
+        "<p>Twenty minutes a day of real speaking. Free, for everyone.</p></section>" +
+        '<section class="x-card x-tilt"><p class="x-eyebrow">Today\'s guided session · 20 min</p><div class="x-ringbox"><div class="x-ring"><svg width="170" height="170" viewBox="0 0 170 170" aria-hidden="true"><defs><linearGradient id="x-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7B3CFF"/><stop offset=".55" stop-color="#FF4D7E"/><stop offset="1" stop-color="#FFB23F"/></linearGradient></defs><circle class="x-bg" cx="85" cy="85" r="74"/><circle class="x-fg" id="x-ring-fg" cx="85" cy="85" r="74" stroke-dasharray="' + C + '" stroke-dashoffset="' + C + '"/></svg><b id="x-ring-t" aria-live="off">5:00</b></div>' +
+        '<div style="flex:1;min-width:220px"><h3 id="x-seg-now"></h3><ol class="x-segs">' + SEGS.map(function (s) { return "<li><span>" + s[0] + "</span><span>5 min</span></li>"; }).join("") + '</ol><div class="x-row"><button class="x-btn" id="x-start">Start session</button><button class="x-btn x-btn--ghost" id="x-reset">Reset</button></div></div></div></section>' +
+        '<div class="x-stats">' + [[S.stats.days.length, "", "Days practised"], [Math.floor(S.stats.seconds / 60), "", "Minutes"], [S.stats.saved.length, "", "Phrases saved"], [avgShadow(), "%", "Avg shadow score"]].map(function (s) { return '<div class="x-card x-tilt x-stat"><b data-to="' + s[0] + '" data-suf="' + s[1] + '">0</b><span>' + s[2] + "</span></div>"; }).join("") + "</div>" +
+        '<div class="x-grid">' +
+        (ph ? '<section class="x-card x-tilt"><p class="x-eyebrow">Phrase of the day</p><p class="x-phrase">' + esc(ph.phrase) + "</p><p>" + esc(ph.meaning) + '</p><p><em>“' + esc(ph.example) + '”</em></p><div class="x-row"><button class="x-btn" id="x-say">🔊 Hear it</button><button class="x-btn x-btn--ghost" id="x-save"' + (saved ? " disabled" : "") + ">" + (saved ? "Saved ✓" : "☆ Save") + "</button></div></section>" : "") +
+        (sc ? '<section class="x-card x-tilt"><p class="x-eyebrow">Suggested scenario</p><h3>' + esc(sc.title) + "</h3><p>You talk with " + esc(sc.role) + '.</p><p><em>“' + esc(sc.opener) + '”</em></p><div class="x-row"><button class="x-btn" id="x-sc">💬 Practise in Talk</button><button class="x-btn x-btn--ghost" id="x-sc-say">🔊 Hear opener</button></div></section>' : "") +
+        "</div>";
+      updateRing();
+      el.querySelectorAll(".x-stat b").forEach(countUp);
+      $("#x-start").onclick = function () { if (S.session.elapsed >= TOTAL) S.session.elapsed = 0; S.session.running = !S.session.running; if (S.session.running) Z.markDay(); updateRing(); };
+      $("#x-reset").onclick = function () { S.session.running = false; S.session.elapsed = 0; updateRing(); };
+      if (ph) {
+        $("#x-say").onclick = function () { Z.speak(ph.phrase + ". " + ph.example, 0.9); };
+        $("#x-save").onclick = function () { if (S.stats.saved.indexOf(ph.phrase) < 0) S.stats.saved.push(ph.phrase); this.textContent = "Saved ✓"; this.disabled = true; Z.toast("Phrase saved"); };
+      }
+      if (sc) {
+        $("#x-sc").onclick = function () { S.pendingScenario = sc.id; Z.showTab("talk"); };
+        $("#x-sc-say").onclick = function () { Z.speak(sc.opener); };
+      }
+      var words = ["Speak", "Shine", "Grow", "Zing"], wi = 0;
+      clearInterval(rotTimer);
+      rotTimer = setInterval(function () { var r = $("#x-rot"); if (!r) return clearInterval(rotTimer); wi = (wi + 1) % 4; var n = r.cloneNode(); n.textContent = words[wi]; r.replaceWith(n); }, 2200);
+    }
+  };
+
+  /* ONBOARDING */
+  var onbStep = 0;
+  function choiceGrid(items, key) {
+    return '<div class="x-choices">' + items.map(function (it) { return '<button class="x-card x-tilt x-choice" data-key="' + key + '" data-val="' + esc(it.v) + '" aria-pressed="' + (S[key] === it.v) + '">' + (it.e ? '<span class="x-emo">' + it.e + "</span>" : "") + "<strong>" + esc(it.t) + "</strong>" + (it.s ? "<small>" + esc(it.s) + "</small>" : "") + "</button>"; }).join("") + "</div>";
+  }
+  function renderOnb() {
+    var b = $("#x-onb-body"), h, g;
+    if (onbStep === 0) { h = "Who are you?"; g = choiceGrid((D.profiles || []).map(function (p) { return { v: p.id, e: p.emoji, t: p.name, s: p.blurb }; }), "profile"); }
+    else if (onbStep === 1) { h = "Your English level"; g = choiceGrid((D.levels || []).map(function (l, i) { return { v: l, e: ["🌱", "🌿", "🌳"][i] || "⭐", t: l }; }), "level"); }
+    else { h = "My language"; g = choiceGrid(LANGS.map(function (l) { return { v: l[0], t: l[1], s: l[0] === l[1] ? "" : l[0] }; }), "lang"); }
+    b.innerHTML = '<p class="x-eyebrow">Step ' + (onbStep + 1) + ' of 3</p><h1 class="x-kin" style="font-size:clamp(30px,6vw,48px);margin:0">' + Z.kin(h) + "</h1>" + (onbStep === 2 ? '<p style="color:var(--x-ink2)">Feedback and meanings will be explained in this language.</p>' : "") + g +
+      '<div class="x-row">' + (onbStep ? '<button class="x-btn x-btn--ghost" id="x-back">Back</button>' : "") + "</div>";
+    var bk = $("#x-back"); if (bk) bk.onclick = function () { onbStep--; renderOnb(); };
+  }
+  $("#x-onb").addEventListener("click", function (e) {
+    var c = e.target.closest(".x-choice"); if (!c) return;
+    S[c.dataset.key] = c.dataset.val;
+    c.parentNode.querySelectorAll(".x-choice").forEach(function (n) { n.setAttribute("aria-pressed", n === c); });
+    setTimeout(function () { if (onbStep < 2) { onbStep++; renderOnb(); } else { $("#x-onb").hidden = true; Z.showTab("today"); } }, 260);
+  });
+
+  /* SETTINGS */
+  var drawer = $("#x-drawer");
+  function opts(list, cur) { return list.map(function (o) { return '<option value="' + esc(o[0]) + '"' + (o[0] === cur ? " selected" : "") + ">" + esc(o[1]) + "</option>"; }).join(""); }
+  function renderSettings() {
+    var p = PROVIDERS[S.provider];
+    drawer.innerHTML = '<div class="x-row" style="justify-content:space-between"><h2 style="margin:0">Settings</h2><button class="x-btn x-btn--ghost x-btn--icon" id="x-close" aria-label="Close settings">✕</button></div>' +
+      '<label for="s-prof">Who are you?</label><select id="s-prof">' + opts((D.profiles || []).map(function (x) { return [x.id, x.emoji + " " + x.name]; }), S.profile) + "</select>" +
+      '<label for="s-lvl">Level</label><select id="s-lvl">' + opts((D.levels || []).map(function (l) { return [l, l]; }), S.level) + "</select>" +
+      '<label for="s-lang">My language</label><select id="s-lang">' + opts(LANGS.map(function (l) { return [l[0], l[1] + (l[0] !== l[1] ? " · " + l[0] : "")]; }), S.lang) + "</select>" +
+      '<label><input type="checkbox" id="s-big" style="width:auto;min-height:0;margin-right:8px"' + (S.big ? " checked" : "") + " />Bigger text</label><hr />" +
+      '<h3 style="margin:0">Voice</h3><label for="s-voice">Coach voice</label><select id="s-voice">' + opts(Z.VOICE_PRESETS.concat(Z.allVoices().map(function (v) { return ["name:" + v.name, v.name + " (" + v.lang + ")"]; })), S.voice || "in-f") + "</select>" +
+      '<label for="s-rate">Speaking speed</label><input id="s-rate" type="range" min="0.7" max="1.2" step="0.05" value="' + (S.rate || 1) + '" />' +
+      '<div class="x-row" style="margin-top:10px"><button class="x-btn x-btn--ghost" id="s-hear">🔊 Hear this voice</button></div><p class="x-msg">Voices come from your phone or browser. For the best Indian female voice use Chrome or Edge, or install \'English (India)\' voices in your phone\'s text-to-speech settings.</p><hr />' +
+      (SERVER ? '<h3 style="margin:0">AI coach</h3><p class="x-msg">✅ AI is built in. Keys are kept safely on the Xinglish server, never on your phone.</p><label for="s-llm">AI model</label><select id="s-llm">' + opts([["groq", "Groq · GPT-OSS (fast)"], ["gemini", "Google Gemini"]], S.llm || CFG.defaultLLM || "groq") + '</select><p class="x-msg">If one is busy, Xinglish switches to the other automatically.</p><div class="x-row" style="margin-top:12px"><button class="x-btn" id="s-test">Test AI</button></div><p class="x-msg" id="s-test-msg" aria-live="polite"></p><hr />' : '<h3 style="margin:0">AI coach</h3><label for="s-prov">Provider</label><select id="s-prov">' + opts([["groq", "Groq (default)"], ["gemini", "Gemini"]], S.provider) + "</select>" +
+      '<label for="s-key">Your free ' + p.name + ' API key</label><input id="s-key" type="password" autocomplete="off" value="' + esc(S.key) + '" placeholder="Paste key here" />' +
+      '<p class="x-warn">Kept in memory for this session only. Never share your key with anyone.</p>' +
+      '<p class="x-msg">Get a free key: <a href="https://console.groq.com/keys" target="_blank" rel="noopener">console.groq.com/keys</a> · <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a></p>' +
+      '<label for="s-model">Model</label><input id="s-model" value="' + esc(S.models[S.provider]) + '" />' +
+      '<div class="x-row" style="margin-top:12px"><button class="x-btn" id="s-test">Test key</button></div><p class="x-msg" id="s-test-msg" aria-live="polite"></p><hr />') +
+      '<h3 style="margin:0">Your progress</h3><p class="x-msg">Saved automatically on this device. Use the code to move your progress to another phone.</p>' +
+      '<div class="x-row" style="margin-top:10px"><button class="x-btn x-btn--ghost" id="s-save">Save progress</button><button class="x-btn x-btn--ghost" id="s-load">Load progress</button></div>' +
+      '<label for="s-code">Progress code</label><textarea id="s-code" placeholder="Your code appears here, or paste one to load"></textarea><p class="x-msg" id="s-code-msg" aria-live="polite"></p>' +
+      '<hr /><button class="x-btn x-btn--ghost" id="s-onb">Redo onboarding</button>';
+    $("#x-close").onclick = closeSettings;
+    $("#s-prof").onchange = function () { S.profile = this.value; refresh(); };
+    $("#s-lvl").onchange = function () { S.level = this.value; refresh(); };
+    $("#s-lang").onchange = function () { S.lang = this.value; };
+    $("#s-big").onchange = function () { S.big = this.checked; document.body.classList.toggle("x-big", S.big); };
+    if (!SERVER) $("#s-prov").onchange = function () { S.provider = this.value; renderSettings(); };
+    if (!SERVER) $("#s-key").oninput = function () { S.key = this.value.trim(); };
+    if (!SERVER) $("#s-model").oninput = function () { S.models[S.provider] = this.value.trim() || PROVIDERS[S.provider].model; };
+    if (SERVER && $("#s-llm")) $("#s-llm").onchange = function () { S.llm = this.value; Z.persist(); };
+    $("#s-voice").onchange = function () { S.voice = this.value; pickVoice(); Z.speak("Hello! I'm your Xinglish coach. Let's practise together."); };
+    $("#s-rate").oninput = function () { S.rate = parseFloat(this.value) || 1; };
+    $("#s-hear").onclick = function () { pickVoice(); Z.speak("Hello! I'm your Xinglish coach. Let's practise together."); };
+    $("#s-test").onclick = function () {
+      var m = $("#s-test-msg"); m.textContent = "Testing…";
+      Z.ai([{ role: "user", content: 'Reply with only this JSON: {"ok":true}' }], { json: true, temperature: 0 })
+        .then(function () { m.textContent = "✅ AI works" + (SERVER ? " (" + ((S.llm || CFG.defaultLLM || "groq") === "gemini" ? "Gemini" : "Groq") + ")" : " with " + PROVIDERS[S.provider].name) + "."; })
+        .catch(function (e) { m.textContent = "❌ " + e.message; });
+    };
+    $("#s-save").onclick = function () {
+      var c = JSON.parse(JSON.stringify(S)); delete c.key; c.session.running = false;
+      var code = btoa(unescape(encodeURIComponent(JSON.stringify(c)))), ta = $("#s-code");
+      ta.value = code; ta.select();
+      try { navigator.clipboard.writeText(code).then(function () { $("#s-code-msg").textContent = "Copied. Keep it somewhere safe."; }, function () { $("#s-code-msg").textContent = "Select the code and copy it."; }); } catch (e) { $("#s-code-msg").textContent = "Select the code and copy it."; }
+    };
+    $("#s-load").onclick = function () {
+      try {
+        var o = JSON.parse(decodeURIComponent(escape(atob($("#s-code").value.trim()))));
+        ["profile", "level", "lang", "big", "provider"].forEach(function (k) { if (k in o) S[k] = o[k]; });
+        if (o.models) S.models = o.models; if (o.stats) S.stats = o.stats; if (o.notebook) { S.notebook = o.notebook; S.nbSeeded = true; } if (o.session) S.session = { elapsed: o.session.elapsed || 0, running: false };
+        document.body.classList.toggle("x-big", !!S.big); renderSettings(); $("#s-code-msg").textContent = "✅ Progress loaded."; refresh();
+      } catch (e) { $("#s-code-msg").textContent = "❌ That code could not be read. Paste the whole code."; }
+    };
+    $("#s-onb").onclick = function () { closeSettings(); onbStep = 0; $("#x-onb").hidden = false; renderOnb(); };
+  }
+  function refresh() { if (S.current === "today") Z.showTab("today"); }
+  function openSettings() { renderSettings(); drawer.classList.add("is-open"); drawer.setAttribute("aria-hidden", "false"); }
+  function closeSettings() { drawer.classList.remove("is-open"); drawer.setAttribute("aria-hidden", "true"); }
+  Z.openSettings = openSettings;
+  $("#x-gear").onclick = openSettings;
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeSettings(); });
+
+  /* BOOT */
+  renderTabs();
+  Z.showTab("today");
+  $("#x-splash-word").innerHTML = Z.kin("Xinglish");
+  setTimeout(function () { $("#x-splash").hidden = true; if (S.profile && S.level) { document.body.classList.toggle("x-big", !!S.big); Z.showTab("today"); } else { $("#x-onb").hidden = false; renderOnb(); } }, reduce ? 600 : 2300);
+})();
+    </script>
+    <script src="hark.js"></script>
+    <style>
+      .x-sc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+      .x-sc-grid button{text-align:left;cursor:pointer;font:inherit;color:inherit;min-height:var(--tap)}
+      .x-chat-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+      .x-chat-top h2{flex:1;margin:0;font:var(--type-heading)}
+      .x-chat-top label{display:flex;align-items:center;gap:8px;color:var(--x-ink2);font:var(--type-small);min-height:var(--tap)}
+      .x-chat-log{display:flex;flex-direction:column;gap:10px;min-height:240px;max-height:58vh;overflow-y:auto;padding:4px 2px 12px;perspective:800px}
+      .x-bub{max-width:82%;padding:12px 16px;border-radius:var(--r-m);font:var(--type-body);animation:x-pop .45s var(--x-spring) both}
+      .x-bub--ai{align-self:flex-start;background:#2A1A63;border:1px solid var(--x-line);color:var(--x-ink)}
+      .x-bub--me{align-self:flex-end;background:var(--x-grad);color:#fff}
+      .x-fb{align-self:flex-end;max-width:82%;display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+      .x-fbchip{min-height:36px;padding:0 14px;border-radius:var(--r-pill);border:1px solid var(--x-line);background:#241653;color:var(--x-ink2);font:var(--type-small);cursor:pointer}
+      .x-fbchip.is-ok{color:#7CE3A6}
+      .x-fbpanel{padding:14px;border-radius:var(--r-m);background:#1E1147;border:1px solid var(--x-line);font:var(--type-small);color:var(--x-ink2);text-align:left;animation:x-pop .35s var(--x-spring) both}
+      .x-fbpanel p{margin:0 0 8px}
+      .x-fbpanel s{color:var(--x-c)} .x-fbpanel ins{color:#7CE3A6;text-decoration:none;font-weight:600}
+      .x-say{border:0;background:none;cursor:pointer;font-size:16px;min-width:32px;min-height:32px}
+      .x-dots{align-self:flex-start;display:flex;gap:5px;padding:14px 16px;border-radius:var(--r-m);background:#2A1A63}
+      .x-dots i{width:8px;height:8px;border-radius:50%;background:var(--x-ink2);animation:x-bounce 1s infinite}
+      .x-dots i:nth-child(2){animation-delay:.15s} .x-dots i:nth-child(3){animation-delay:.3s}
+      .x-chat-bar{display:flex;gap:8px;align-items:center;margin-top:12px}
+      .x-chat-bar input{flex:1;min-height:48px;padding:0 16px;border-radius:var(--r-pill);border:1px solid var(--x-line);background:#1E1147;color:var(--x-ink);font:var(--type-body)}
+      .x-mic{position:relative;width:52px;height:52px;flex:0 0 52px;border-radius:50%;border:0;background:var(--x-grad);color:#fff;font-size:20px;cursor:pointer}
+      .x-mic.is-on::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid var(--x-c);animation:x-ring 1.2s ease-out infinite}
+      @keyframes x-pop{from{opacity:0;transform:scale(.85) translateZ(-60px)}to{opacity:1;transform:none}}
+      @keyframes x-bounce{0%,80%,100%{transform:translateY(0);opacity:.5}40%{transform:translateY(-6px);opacity:1}}
+      @keyframes x-ring{from{transform:scale(.9);opacity:1}to{transform:scale(1.35);opacity:0}}
+      @media (prefers-reduced-motion: reduce){.x-bub,.x-fbpanel,.x-dots i,.x-mic.is-on::after{animation:none}}
+    </style>
+    <script>
+    (function () {
+      var Z = window.Z; if (!Z) return;
+      var S = Z.state, D = Z.data || window.FLUENT_DATA || {}, esc = Z.esc;
+      function pool() { var sc = D.scenarios || {}; return (sc.common || []).concat(S.profile && S.profile !== "common" ? sc[S.profile] || [] : []); }
+      function picker(el) {
+        var list = pool();
+        el.innerHTML = '<section class="x-card"><p class="x-eyebrow">Talk</p><h2>Pick a conversation to practise</h2><p>Role-play a real situation. Your partner replies and gently corrects you.</p></section>' +
+          '<div class="x-sc-grid" style="margin-top:14px">' + list.map(function (s, i) {
+            return '<button class="x-card x-tilt" data-sc="' + i + '"><h3>' + esc(s.title) + "</h3><p>You talk with " + esc(s.role) + ".</p></button>";
+          }).join("") + "</div>";
+        el.querySelectorAll("[data-sc]").forEach(function (b) { b.onclick = function () { chat(el, list[+b.dataset.sc]); }; });
+      }
+      function chat(el, sc) {
+        var history = [{ role: "assistant", content: sc.opener }], busy = false, rec = null;
+        var p = Z.profile ? Z.profile() : null;
+        el.innerHTML = '<section class="x-card">' +
+          '<div class="x-chat-top"><button class="x-btn x-btn--ghost" id="t-back" aria-label="Back to scenarios">← Back</button><h2>' + esc(sc.title) + '</h2>' +
+          '<label><input type="checkbox" id="t-voice" checked /> Speak replies aloud</label></div>' +
+          '<div class="x-chat-log" id="t-log" aria-live="polite"></div>' +
+          '<div class="x-chat-bar"><button class="x-mic" id="t-mic" aria-label="Speak your reply">🎤</button>' +
+          '<input id="t-in" type="text" placeholder="Type or tap the mic…" aria-label="Your reply" /><button class="x-btn" id="t-send">Send</button></div>' +
+          '<div class="x-row" style="margin-top:12px"><button class="x-btn x-btn--ghost" disabled style="opacity:.55;cursor:not-allowed">Report — coming soon</button></div></section>';
+        var log = el.querySelector("#t-log"), inp = el.querySelector("#t-in"), mic = el.querySelector("#t-mic"), voiceBox = el.querySelector("#t-voice");
+        function scroll() { log.scrollTop = log.scrollHeight; }
+        function bubble(text, who) { var d = document.createElement("div"); d.className = "x-bub x-bub--" + who; d.textContent = text; log.appendChild(d); scroll(); return d; }
+        function say(t) { if (voiceBox.checked && t) Z.speak(t); }
+        bubble(sc.opener, "ai"); say(sc.opener);
+        if (!S.key) {
+          var k = document.createElement("div"); k.className = "x-card"; k.style.margin = "6px 0";
+          k.innerHTML = "<p>Add a free key in Settings (2 minutes) to unlock your AI partner.</p><button class=\"x-btn\">⚙ Open Settings</button>";
+          k.querySelector("button").onclick = function () { var g = document.getElementById("x-gear"); if (g) g.click(); };
+          log.appendChild(k);
+        }
+        el.querySelector("#t-back").onclick = function () { if (rec) rec.stop(); S.pendingScenario = null; picker(el); };
+        mic.onclick = function () {
+          if (rec) { rec.stop(); return; }
+          mic.classList.add("is-on"); mic.setAttribute("aria-pressed", "true");
+          rec = Z.listen({ onText: function (all) { inp.value = all; },
+            onEnd: function (fin) { rec = null; mic.classList.remove("is-on"); mic.setAttribute("aria-pressed", "false"); if (fin) inp.value = fin; } });
+        };
+        function feedback(after, r) {
+          var m = (r && Array.isArray(r.mistakes)) ? r.mistakes.filter(function (x) { return x && x.wrong; }) : [];
+          var wrap = document.createElement("div"); wrap.className = "x-fb";
+          var chip = document.createElement("button"); chip.className = "x-fbchip" + (m.length ? "" : " is-ok");
+          chip.textContent = m.length ? "Feedback (" + m.length + ")" : "✓ Great";
+          wrap.appendChild(chip); after.insertAdjacentElement("afterend", wrap);
+          if (!r) return;
+          var panel = document.createElement("div"); panel.className = "x-fbpanel"; panel.hidden = true;
+          var h = "";
+          if (r.corrected) h += '<p><b>Corrected:</b> ' + esc(r.corrected) + ' <button class="x-say" data-say="' + esc(r.corrected) + '" aria-label="Hear corrected">🔊</button></p>';
+          m.forEach(function (x) { h += "<p><s>" + esc(x.wrong) + "</s> → <ins>" + esc(x.right || "") + "</ins>" + (x.why ? "<br>" + esc(x.why) : "") + "</p>"; });
+          if (r.natural) h += '<p><b>More natural:</b> ' + esc(r.natural) + ' <button class="x-say" data-say="' + esc(r.natural) + '" aria-label="Hear natural version">🔊</button></p>';
+          if (r.tip) h += "<p>💡 " + esc(r.tip) + "</p>";
+          panel.innerHTML = h || "<p>Nicely said. No changes needed.</p>";
+          panel.querySelectorAll("[data-say]").forEach(function (b) { b.onclick = function () { Z.speak(b.dataset.say, 0.9); }; });
+          wrap.appendChild(panel);
+          chip.setAttribute("aria-expanded", "false");
+          chip.onclick = function () { panel.hidden = !panel.hidden; chip.setAttribute("aria-expanded", String(!panel.hidden)); scroll(); };
+        }
+        function send() {
+          var text = inp.value.trim(); if (!text || busy) return;
+          if (rec) rec.stop();
+          inp.value = ""; var me = bubble(text, "me"); history.push({ role: "user", content: text });
+          if (!S.key) { bubble("Add a free key in Settings to get replies from your AI partner.", "ai"); return; }
+          busy = true;
+          var dots = document.createElement("div"); dots.className = "x-dots"; dots.setAttribute("aria-label", "Partner is typing"); dots.innerHTML = "<i></i><i></i><i></i>"; log.appendChild(dots); scroll();
+          var tips = (D.indianEnglishTips || []).map(function (t) { return t.wrong + " -> " + t.right; }).join("; ");
+          var SYS = "You are a friendly English conversation partner playing " + sc.role + " in '" + sc.title + "' for a " + (S.level || "Beginner") + " learner who is a " + (p ? p.name : "learner") +
+            ". Stay in role. Reply in 1-3 short sentences ending with one question. Simple words and a patient tone for Beginner or senior learners. Check the learner's last message for grammar, word choice and Indian-English phrases such as: " + tips + ". " + Z.langNote() +
+            ' Return only JSON: {"reply":"","corrected":"","mistakes":[{"wrong":"","right":"","why":""}],"natural":"","tip":""}. reply in English.';
+          Z.ai([{ role: "system", content: SYS }].concat(history), { json: true }).then(function (r) {
+            dots.remove();
+            var obj = r && typeof r === "object" && !Array.isArray(r);
+            var reply = obj ? String(r.reply || "") : String(r || "");
+            feedback(me, obj ? r : null);
+            bubble(reply, "ai"); say(reply);
+            history.push({ role: "assistant", content: reply });
+            if ("minutes" in S) S.minutes = (+S.minutes || 0) + 1; else if (S.stats) S.stats.seconds += 60;
+            if (Z.markDay) Z.markDay();
+          }, function (e) {
+            dots.remove(); history.pop(); bubble("⚠️ " + e.message, "ai");
+          }).then(function () { busy = false; scroll(); });
+        }
+        el.querySelector("#t-send").onclick = send;
+        inp.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); send(); } });
+      }
+      Z.tabs.talk = { render: function (el) {
+        var id = S.pendingScenario, list = pool(), sc = null;
+        if (id) { sc = list.filter(function (s) { return s.id === id; })[0] || null; S.pendingScenario = null; }
+        if (sc) chat(el, sc); else picker(el);
+      } };
+      if (S.current === "talk") Z.showTab("talk");
+    })();
+    </script>
+    <style>
+      .x-sh-sets{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+      .x-sh-set{min-height:44px;padding:0 16px;border-radius:var(--r-pill);border:1px solid var(--x-line);background:rgba(255,255,255,.06);color:var(--x-ink);font:var(--type-label);cursor:pointer}
+      .x-sh-set[aria-pressed="true"]{background:var(--x-grad);border-color:transparent;font-weight:600}
+      .x-sh-target{font-size:clamp(24px,5vw,38px);line-height:1.25;font-weight:600;margin:6px 0 16px}
+      .x-sh-input{flex:1;min-width:200px;min-height:48px;box-sizing:border-box;padding:10px 14px;border-radius:var(--r-s);border:1px solid var(--x-line);background:rgba(255,255,255,.06);color:var(--x-ink);font:var(--type-body)}
+      .x-sh-heard{color:var(--x-ink2);font:var(--type-body);min-height:1.4em}
+      .x-sh-res{display:flex;gap:20px;flex-wrap:wrap;align-items:center;margin-top:16px}
+      .x-sh-ring{position:relative;width:110px;height:110px;flex:none}
+      .x-sh-ring svg{transform:rotate(-90deg)}
+      .x-sh-ring circle{fill:none;stroke-width:10}
+      .x-sh-ring .bg{stroke:rgba(255,255,255,.12)}
+      .x-sh-ring .fg{stroke:url(#x-sh-g);stroke-linecap:round;transition:stroke-dashoffset 1s var(--ease-out)}
+      .x-sh-ring b{position:absolute;inset:0;display:grid;place-items:center;font-size:26px}
+      .x-sh-words{display:flex;flex-wrap:wrap;gap:6px;flex:1;min-width:200px;perspective:600px}
+      .x-sh-w{padding:6px 12px;border-radius:var(--r-pill);font:var(--type-label);font-weight:600;color:#fff;animation:x-sh-flip .5s var(--x-spring) both;animation-delay:calc(var(--i)*60ms)}
+      .x-sh-w.ok{background:rgba(52,199,89,.28);border:1px solid rgba(52,199,89,.7)}
+      .x-sh-w.miss{background:rgba(255,77,126,.28);border:1px solid rgba(255,77,126,.8)}
+      @keyframes x-sh-flip{from{opacity:0;transform:rotateX(90deg)}to{opacity:1;transform:none}}
+      .x-sh-tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:14px}
+      .x-sh-tips .x-card{padding:14px}
+      .x-sh-tips h4{margin:0 0 4px;font:var(--type-body);font-weight:600}
+      .x-sh-tips p{margin:4px 0 0;font:var(--type-small);color:var(--x-ink2)}
+    </style>
+    <script>
+    (function () {
+      var Z = window.Z; if (!Z) return;
+      var S = Z.state, D = Z.data || window.FLUENT_DATA || {}, esc = Z.esc;
+      var st = { set: "Everyday", idx: 0, custom: null };
+      function sets() {
+        var sh = D.shadow || {}, out = [["Everyday", "Everyday"], ["Tricky sounds", "Tricky sounds"]];
+        var p = Z.profile && Z.profile();
+        if (S.profile && sh[S.profile]) out.push([S.profile, p ? p.name : S.profile]);
+        return out;
+      }
+      function list() { if (st.set === "custom") return [st.custom]; return (D.shadow || {})[st.set] || []; }
+      function norm(t) { return String(t || "").toLowerCase().replace(/[’']/g, "").replace(/[^a-z0-9\s]/g, " ").split(/\s+/).filter(Boolean); }
+      function lcs(a, b) {
+        var n = a.length, m = b.length, T = [], i, j;
+        for (i = 0; i <= n; i++) { T.push(new Array(m + 1).fill(0)); }
+        for (i = n - 1; i >= 0; i--) for (j = m - 1; j >= 0; j--) T[i][j] = a[i] === b[j] ? T[i + 1][j + 1] + 1 : Math.max(T[i + 1][j], T[i][j + 1]);
+        var hit = new Array(n).fill(false); i = 0; j = 0;
+        while (i < n && j < m) { if (a[i] === b[j]) { hit[i] = true; i++; j++; } else if (T[i + 1][j] >= T[i][j + 1]) i++; else j++; }
+        return hit;
+      }
+      function render(el) {
+        var L = list(); if (!L.length) { st.set = "Everyday"; st.idx = 0; L = list(); }
+        st.idx = ((st.idx % L.length) + L.length) % L.length;
+        var target = L[st.idx] || "", rec = null;
+        var chips = sets().map(function (s) { return '<button class="x-sh-set" data-set="' + esc(s[0]) + '" aria-pressed="' + (st.set === s[0]) + '">' + esc(s[1]) + "</button>"; }).join("") +
+          (st.set === "custom" ? '<button class="x-sh-set" aria-pressed="true">Your sentence</button>' : "");
+        el.innerHTML = '<section class="x-card"><p class="x-eyebrow">Shadow · ' + (st.idx + 1) + " of " + L.length + '</p><h2 style="margin:0">Listen, then say it right after.</h2>' +
+          '<div class="x-sh-sets">' + chips + "</div>" +
+          '<p class="x-sh-target x-kin" id="sh-target">' + Z.kin(target) + "</p>" +
+          '<div class="x-row"><button class="x-btn" id="sh-listen">🔊 Listen</button><button class="x-btn x-btn--ghost" id="sh-slow">🐢 Slow</button>' +
+          (Z.canListen() ? '<button class="x-btn" id="sh-mic" aria-pressed="false">🎤 Speak</button>' : "") + "</div>" +
+          '<div class="x-row" style="margin-top:12px"><input class="x-sh-input" id="sh-text" placeholder="' + (Z.canListen() ? "Or type what you said" : "Type what you said") + '" aria-label="What you said" /><button class="x-btn x-btn--ghost" id="sh-check">Check</button></div>' +
+          '<p class="x-sh-heard" id="sh-heard" aria-live="polite"></p><div id="sh-res"></div>' +
+          '<div class="x-row" style="margin-top:14px"><button class="x-btn x-btn--ghost" id="sh-retry">↺ Retry</button><button class="x-btn" id="sh-next">Next →</button></div></section>';
+        var $ = function (s) { return el.querySelector(s); }, inp = $("#sh-text"), heard = $("#sh-heard"), res = $("#sh-res");
+        el.querySelectorAll("[data-set]").forEach(function (b) { b.onclick = function () { st.set = b.dataset.set; st.idx = 0; render(el); }; });
+        $("#sh-listen").onclick = function () { Z.speak(target, 1); };
+        $("#sh-slow").onclick = function () { Z.speak(target, 0.7); };
+        var mic = $("#sh-mic");
+        if (mic) mic.onclick = function () {
+          if (rec) { rec.stop(); return; }
+          try { speechSynthesis.cancel(); } catch (e) {}
+          mic.classList.add("is-on"); mic.setAttribute("aria-pressed", "true"); mic.textContent = "⏹ Stop"; heard.textContent = "Listening…";
+          rec = Z.listen({ continuous: false,
+            onText: function (all) { heard.textContent = "Hearing: " + all; inp.value = all; },
+            onEnd: function (fin, err) {
+              rec = null; mic.classList.remove("is-on"); mic.setAttribute("aria-pressed", "false"); mic.textContent = "🎤 Speak";
+              var said = fin || inp.value;
+              if (said) { inp.value = said; check(said); } else heard.textContent = err && err !== "no-speech" ? "Mic problem (" + err + "). Type instead." : "Didn't hear anything. Try again or type it.";
+            } });
+        };
+        $("#sh-check").onclick = function () { if (inp.value.trim()) check(inp.value); else inp.focus(); };
+        inp.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); $("#sh-check").click(); } });
+        $("#sh-retry").onclick = function () { inp.value = ""; heard.textContent = ""; res.innerHTML = ""; var t = $("#sh-target"); t.innerHTML = Z.kin(target); };
+        $("#sh-next").onclick = function () { if (st.set === "custom") { st.set = "Everyday"; st.idx = 0; } else st.idx++; render(el); };
+        function check(said) {
+          var tw = target.split(/\s+/).filter(Boolean), tn = tw.map(function (w) { return norm(w).join(""); }), hit = lcs(tn, norm(said));
+          var valid = tn.filter(Boolean).length || 1, got = tn.filter(function (w, i) { return w && hit[i]; }).length;
+          var score = Math.round(got / valid * 100), C = 2 * Math.PI * 46;
+          var missed = tw.filter(function (w, i) { return tn[i] && !hit[i]; });
+          heard.textContent = "We heard: “" + said.trim() + "”";
+          res.innerHTML = '<div class="x-sh-res"><div class="x-sh-ring" role="img" aria-label="Score ' + score + ' percent"><svg width="110" height="110" viewBox="0 0 110 110"><defs><linearGradient id="x-sh-g"><stop offset="0" stop-color="#7B3CFF"/><stop offset="1" stop-color="#FF4D7E"/></linearGradient></defs><circle class="bg" cx="55" cy="55" r="46"/><circle class="fg" cx="55" cy="55" r="46" stroke-dasharray="' + C + '" stroke-dashoffset="' + C + '"/></svg><b>' + score + "%</b></div>" +
+            '<div class="x-sh-words">' + tw.map(function (w, i) { return '<span class="x-sh-w ' + (hit[i] || !tn[i] ? "ok" : "miss") + '" style="--i:' + i + '">' + esc(w) + "</span>"; }).join("") + "</div></div>" +
+            (S.key && missed.length ? '<div class="x-row" style="margin-top:14px"><button class="x-btn x-btn--ghost" id="sh-explain">💡 Explain</button></div><div class="x-sh-tips" id="sh-tips" aria-live="polite"></div>' : "");
+          requestAnimationFrame(function () { requestAnimationFrame(function () { var fg = res.querySelector(".fg"); if (fg) fg.style.strokeDashoffset = C * (1 - score / 100); }); });
+          if (S.stats) { if (!Array.isArray(S.stats.shadow)) S.stats.shadow = []; S.stats.shadow.push(score); }
+          if (Z.markDay) Z.markDay();
+          var ex = res.querySelector("#sh-explain");
+          if (ex) ex.onclick = function () {
+            var tips = res.querySelector("#sh-tips"); ex.disabled = true; ex.textContent = "Thinking…";
+            Z.ai([{ role: "user", content: "Give short pronunciation tips for these English words as said by a learner from India: " + missed.join(", ") + ". Include stress pattern (e.g. DE-vel-op-ment) and a common mistake. " + Z.langNote() + " Return JSON {tips:[{word, stress, tip}]}." }], { json: true })
+              .then(function (o) {
+                var t = (o && o.tips) || [];
+                tips.innerHTML = t.length ? t.map(function (x) { return '<div class="x-card"><h4>' + esc(x.word || "") + '</h4><p><b>' + esc(x.stress || "") + "</b></p><p>" + esc(x.tip || "") + "</p></div>"; }).join("") : "<p>No tips came back. Try again.</p>";
+                ex.remove();
+              }, function (e) { tips.innerHTML = "<p>⚠️ " + esc(e.message) + "</p>"; ex.disabled = false; ex.textContent = "💡 Explain"; });
+          };
+        }
+      }
+      Z.tabs.shadow = { render: render };
+      Z.shadowPractice = function (text) { if (!text) return; st.custom = String(text).trim(); st.set = "custom"; st.idx = 0; Z.showTab("shadow"); };
+      if (S.current === "shadow") Z.showTab("shadow");
+    })();
+    </script>
+    <style>
+      .x-sx-flip{perspective:900px}
+      .x-sx-topic{transition:transform .5s var(--ease-out);transform-style:preserve-3d}
+      .x-sx-topic.is-flip{transform:rotateY(180deg)}
+      .x-sx-topic h2{margin:6px 0 0;font:var(--type-heading)}
+      .x-sx-ring{position:relative;width:200px;height:200px;margin:18px auto}
+      .x-sx-ring svg{transform:rotate(-90deg)}
+      .x-sx-ring circle{fill:none;stroke-width:12}
+      .x-sx-ring .bg{stroke:rgba(127,127,127,.18)}
+      .x-sx-ring .fg{stroke:url(#x-sx-g);stroke-linecap:round;transition:stroke-dashoffset 1s linear}
+      .x-sx-ring b{position:absolute;inset:0;display:grid;place-items:center;font:var(--type-display);font-variant-numeric:tabular-nums}
+      .x-sx-live{min-height:64px;font:var(--type-body);line-height:1.6}
+      .x-sx-live span{display:inline-block;animation:x-sx-up .35s var(--ease-out) both;margin-right:.28em}
+      @keyframes x-sx-up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+      .x-sx-ta{width:100%;min-height:90px;box-sizing:border-box;padding:10px 12px;border-radius:var(--r-s);border:1px solid var(--stroke-primary);background:transparent;color:var(--text-primary);font:var(--type-body)}
+      .x-sx-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin:14px 0}
+      .x-sx-tile{background:var(--fill-tertiary);border-radius:var(--r-m);padding:14px}
+      .x-sx-tile b{display:block;font:var(--type-figure);font-variant-numeric:tabular-nums}
+      .x-sx-tile small{font:var(--type-caption);color:var(--text-secondary)}
+      .x-sx-tile i{font-style:normal;font:var(--type-small);margin-left:6px}
+      .x-sx-up{color:var(--fill-system-green)}.x-sx-down{color:var(--fill-system-red)}
+      @media (prefers-reduced-motion:reduce){.x-sx-topic,.x-sx-live span{transition:none;animation:none}}
+    </style>
+    <script>
+    (function () {
+      var Z = window.Z; if (!Z) return;
+      var S = Z.state, D = Z.data || window.FLUENT_DATA || {}, esc = Z.esc;
+      var C = 2 * Math.PI * 88;
+      var st = { topic: null, prev: null, last: null };
+      function pool() { var t = D.topics || {}; return (t.common || []).concat(t[S.profile] || []); }
+      function pick() { var p = pool().filter(function (x) { return x !== st.topic; }); st.topic = p.length ? p[Math.floor(Math.random() * p.length)] : (st.topic || "Describe your typical day"); }
+      function analyse(text) {
+        var low = " " + text.toLowerCase().replace(/[^a-z'\s]/g, " ").replace(/\s+/g, " ") + " ";
+        var words = low.trim() ? low.trim().split(" ") : [];
+        var found = {}, n = 0;
+        (D.fillers || []).slice().sort(function (a, b) { return b.length - a.length; }).forEach(function (f) {
+          var re = new RegExp("(^|\\s)" + f.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "(?=\\s|$)", "g");
+          var m = low.match(re); if (m) { found[f] = m.length; n += m.length; low = low.replace(re, " "); }
+        });
+        var uniq = {}; words.forEach(function (w) { uniq[w] = 1; });
+        return { words: words.length, fillers: n, found: found, uniq: words.length ? Math.round(Object.keys(uniq).length / words.length * 100) : 0 };
+      }
+      function countUp(el, to) { var t0 = performance.now(); (function f(t) { var k = Math.min(1, (t - t0) / 800); el.textContent = Math.round(to * k); if (k < 1) requestAnimationFrame(f); })(t0); }
+      function render(el) {
+        if (!st.topic) pick();
+        el.innerHTML = '<section class="x-card"><p class="x-eyebrow">⏱️ 60-second challenge</p><div class="x-sx-flip"><div class="x-sx-topic" id="sx-topic"><p class="x-eyebrow">Your topic</p><h2 id="sx-tt">' + esc(st.topic) + '</h2></div></div>' +
+          '<div class="x-row"><button class="x-btn x-btn--ghost" id="sx-new">🔀 New topic</button></div>' +
+          '<div class="x-sx-ring" role="timer" aria-label="Seconds left"><svg width="200" height="200" viewBox="0 0 200 200" aria-hidden="true"><defs><linearGradient id="x-sx-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7B3CFF"/><stop offset=".55" stop-color="#FF4D7E"/><stop offset="1" stop-color="#FFB23F"/></linearGradient></defs><circle class="bg" cx="100" cy="100" r="88"/><circle class="fg" id="sx-fg" cx="100" cy="100" r="88" stroke-dasharray="' + C + '" stroke-dashoffset="0"/></svg><b id="sx-n">60</b></div>' +
+          '<div class="x-row"><button class="x-btn" id="sx-go">🎙️ Start</button></div>' +
+          '<p class="x-eyebrow">Live transcript</p><div class="x-sx-live" id="sx-live" aria-live="polite"></div>' +
+          '<label class="x-eyebrow" for="sx-ta">Or type here (counts too)</label><textarea class="x-sx-ta" id="sx-ta" placeholder="Type what you would say…"></textarea>' +
+          '<div id="sx-res"></div></section>';
+        var $ = function (s) { return el.querySelector(s); };
+        var ta = $("#sx-ta"), live = $("#sx-live"), fg = $("#sx-fg"), num = $("#sx-n"), go = $("#sx-go");
+        var running = false, left = 60, timer = null, rec = null, spoken = "", shown = 0, t0 = 0;
+        $("#sx-new").onclick = function () {
+          if (running) return; st.prev = null; var c = $("#sx-topic"); c.classList.add("is-flip");
+          setTimeout(function () { pick(); $("#sx-tt").textContent = st.topic; c.classList.remove("is-flip"); }, 250);
+        };
+        function showWords(text) {
+          var w = text.split(/\s+/).filter(Boolean);
+          if (w.length < shown) { live.innerHTML = ""; shown = 0; }
+          for (var i = shown; i < w.length; i++) { var s = document.createElement("span"); s.textContent = w[i]; live.appendChild(s); }
+          shown = w.length;
+        }
+        function listen() {
+          var base = spoken;
+          rec = Z.listen({ continuous: false,
+            onText: function (all) { showWords((base + " " + all).trim()); },
+            onEnd: function (fin, err) { spoken = (base + " " + (fin || "")).trim(); rec = null; if (running && err !== "not-available" && err !== "not-allowed") listen(); } });
+        }
+        function tick() { left--; num.textContent = left; fg.setAttribute("stroke-dashoffset", C * (1 - left / 60)); if (left <= 0) finish(); }
+        go.onclick = function () { if (running) finish(); else start(); };
+        function start() {
+          running = true; left = 60; spoken = ""; shown = 0; live.innerHTML = ""; t0 = Date.now(); $("#sx-res").innerHTML = "";
+          num.textContent = 60; fg.setAttribute("stroke-dashoffset", 0); go.textContent = "⏹ Stop";
+          timer = setInterval(tick, 1000); if (Z.canListen()) listen();
+        }
+        function finish() {
+          running = false; clearInterval(timer); if (rec) rec.stop(); go.textContent = "🎙️ Start";
+          var secs = Math.max(1, Math.min(60, Math.round((Date.now() - t0) / 1000)));
+          S.stats.seconds += secs; Z.markDay();
+          var heard = Array.from(live.children).map(function (s) { return s.textContent; }).join(" ");
+          var text = ((heard.length >= spoken.length ? heard : spoken) + " " + ta.value).trim();
+          var a = analyse(text); a.wpm = Math.round(a.words / secs * 60);
+          results(a, text);
+        }
+        function results(a, text) {
+          var p = st.prev, res = $("#sx-res");
+          var tiles = [["words", "Words", 1], ["wpm", "Words per minute", 1], ["fillers", "Filler words", -1], ["uniq", "Unique words %", 1]];
+          res.innerHTML = '<p class="x-eyebrow">Your results' + (p ? " · previous vs new" : "") + '</p><div class="x-sx-tiles">' + tiles.map(function (t) {
+            var arrow = ""; if (p) { var d = a[t[0]] - p[t[0]]; if (d) arrow = '<i class="' + (d * t[2] > 0 ? "x-sx-up" : "x-sx-down") + '">' + (d > 0 ? "↑" : "↓") + Math.abs(d) + "</i>"; }
+            return '<div class="x-sx-tile"><small>' + t[1] + '</small><b>' + (p ? '<small>' + p[t[0]] + ' → </small>' : "") + '<span data-to="' + a[t[0]] + '">0</span>' + arrow + "</b></div>";
+          }).join("") + "</div>" +
+            '<p>' + (a.fillers ? "Fillers: " + Object.keys(a.found).map(function (f) { return "“" + esc(f) + "” ×" + a.found[f]; }).join(", ") : "No filler words. 🎉") + "</p>" +
+            '<div class="x-row">' + (S.key && text ? '<button class="x-btn" id="sx-ai">✨ Get AI feedback</button>' : "") + '<button class="x-btn x-btn--ghost" id="sx-again">🔁 Try same topic again</button></div><div id="sx-fb"></div>';
+          res.querySelectorAll("[data-to]").forEach(function (s) { countUp(s, +s.dataset.to); });
+          st.last = a;
+          res.querySelector("#sx-again").onclick = function () { st.prev = st.last; ta.value = ""; start(); };
+          var ai = res.querySelector("#sx-ai");
+          if (ai) ai.onclick = function () {
+            ai.disabled = true; ai.textContent = "Thinking…"; var fb = res.querySelector("#sx-fb"), pr = Z.profile();
+            Z.ai([{ role: "user", content: "A learner (" + (S.level || "learner") + ", " + (pr ? pr.name : "general") + ") spoke for 60 seconds on '" + st.topic + "'. Transcript: " + text + ". " + Z.langNote() + " Return JSON {score (1-10), improved_version, better_phrases:[{instead_of, try}] (3), tip}." }], { json: true }).then(function (r) {
+              var o = (r && typeof r === "object" ? r : Z.parseJSON(r)) || {}, sc = Math.max(0, Math.min(10, +o.score || 0)), c2 = 2 * Math.PI * 46;
+              fb.innerHTML = '<div class="x-sh-res"><div class="x-sh-ring" role="img" aria-label="Score ' + sc + ' of 10"><svg width="110" height="110" viewBox="0 0 110 110"><circle class="bg" cx="55" cy="55" r="46"/><circle class="fg" cx="55" cy="55" r="46" stroke="url(#x-sx-g)" stroke-dasharray="' + c2 + '" stroke-dashoffset="' + c2 * (1 - sc / 10) + '"/></svg><b>' + sc + "/10</b></div></div>" +
+                '<p class="x-eyebrow">Improved version <button class="x-btn x-btn--ghost" id="sx-say" aria-label="Listen">🔊</button></p><p>' + esc(o.improved_version || "") + "</p>" +
+                (o.better_phrases || []).map(function (b) { return "<p>Instead of <s>" + esc(b.instead_of || "") + "</s> try <b>" + esc(b.try || "") + "</b></p>"; }).join("") +
+                (o.tip ? '<p class="x-eyebrow">Tip</p><p>' + esc(o.tip) + "</p>" : "");
+              fb.querySelector("#sx-say").onclick = function () { Z.speak(o.improved_version || "", 0.95); };
+              ai.remove();
+            }, function (e) { fb.innerHTML = "<p>⚠️ " + esc(e.message) + "</p>"; ai.disabled = false; ai.textContent = "✨ Get AI feedback"; });
+          };
+        }
+      }
+      Z.tabs.sixty = { render: render };
+      if (S.current === "sixty") Z.showTab("sixty");
+    })();
+    </script>
+    <style>
+      .x-ph-form{display:grid;gap:10px;max-height:0;overflow:hidden;opacity:0;transition:max-height .45s var(--ease-out),opacity .3s,margin .3s}
+      .x-ph-form.is-open{max-height:420px;opacity:1;margin-top:14px}
+      .x-ph-form input,.x-ph-search{width:100%;min-height:46px;box-sizing:border-box;padding:10px 12px;border-radius:var(--r-s);border:1px solid var(--x-line);background:rgba(255,255,255,.06);color:var(--x-ink);font:var(--type-body)}
+      .x-ph-search{margin:16px 0}
+      .x-ph-card .x-ph-del{position:absolute;top:10px;right:10px;width:44px;height:44px;border:0;border-radius:var(--r-pill);background:transparent;color:var(--x-ink2);font-size:18px;cursor:pointer}
+      .x-ph-card .x-phrase{padding-right:40px}
+      .x-ph-card p{margin:4px 0}
+      .x-ph-ai{margin-top:10px;font:var(--type-small);color:var(--x-ink2)}
+      .x-ph-flip{perspective:1200px;margin-top:16px}
+      .x-ph-inner{display:grid;transform-style:preserve-3d;transition:transform .7s var(--x-spring)}
+      .x-ph-flip.is-flipped .x-ph-inner{transform:rotateY(180deg)}
+      .x-ph-face{grid-area:1/1;padding:24px;border-radius:var(--r-l);border:1px solid var(--x-line);background:linear-gradient(160deg,#2E1C6B,#1E1147);backface-visibility:hidden;-webkit-backface-visibility:hidden}
+      .x-ph-back{transform:rotateY(180deg)}
+      .x-ph-face input{flex:1;min-width:180px;min-height:48px;box-sizing:border-box;padding:10px 14px;border-radius:var(--r-s);border:1px solid var(--x-line);background:rgba(255,255,255,.06);color:var(--x-ink);font:var(--type-body)}
+      .x-ph-face .x-row{margin-top:12px}
+      .x-ph-burst{position:relative;height:0}
+      .x-ph-burst i{position:absolute;left:50%;top:-80px;width:10px;height:10px;border-radius:50%;background:var(--c);animation:x-ph-pop 1.2s var(--ease-out) forwards}
+      @keyframes x-ph-pop{from{transform:translate(0,0) scale(1);opacity:1}to{transform:translate(var(--x),var(--y)) scale(.4);opacity:0}}
+      @media (prefers-reduced-motion: reduce){.x-ph-inner,.x-ph-form{transition:none}.x-ph-burst i{animation:none;display:none}}
+    </style>
+    <script>
+    (function () {
+      var Z = window.Z || window.Zing; if (!Z || !Z.tabs) return;
+      var S = Z.state, esc = Z.esc, D = window.FLUENT_DATA || { phrases: {} };
+      var st = { mode: "list", q: "", open: false };
+      function norm(t) { return String(t || "").toLowerCase().replace(/[’']/g, "").replace(/[^a-z0-9\s]/g, " ").split(/\s+/).filter(Boolean); }
+      function has(p) { return S.notebook.some(function (x) { return norm(x.phrase).join(" ") === norm(p).join(" "); }); }
+      function lookup(p) { var ph = D.phrases || {}, all = []; Object.keys(ph).forEach(function (k) { all = all.concat(ph[k] || []); }); return all.filter(function (x) { return x.phrase === p; })[0]; }
+      function seed() {
+        if (!S.notebook) S.notebook = [];
+        if (!S.nbSeeded || !S.notebook.length) {
+          var ph = D.phrases || {};
+          (ph.common || []).concat(S.profile && S.profile !== "common" ? ph[S.profile] || [] : []).forEach(function (x) { if (x && x.phrase && !has(x.phrase)) S.notebook.push({ phrase: x.phrase, meaning: x.meaning || "", example: x.example || "", due: 0 }); });
+          S.nbSeeded = true;
+        }
+        (S.stats.saved || []).forEach(function (p) { if (!has(p)) { var x = lookup(p) || {}; S.notebook.push({ phrase: p, meaning: x.meaning || "", example: x.example || "", due: 0 }); } });
+      }
+      function blank(ex, p) { var re = new RegExp(p.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "i"); return re.test(ex) ? ex.replace(re, "____") : ex; }
+      function aiBtn(cb) { return S.key ? cb : ""; }
+      function dueQ() { var now = Date.now(), d = []; S.notebook.forEach(function (x, i) { if (!x.due || x.due <= now) d.push(i); }); return (d.length ? d : S.notebook.map(function (x, i) { return i; })).slice(0, 10); }
+      function dueN() { var now = Date.now(); return S.notebook.filter(function (x) { return !x.due || x.due <= now; }).length; }
+
+      function render(el) { seed(); if (st.mode === "review") return review(el); list(el); }
+
+      function list(el) {
+        var q = st.q.toLowerCase(), items = S.notebook.map(function (x, i) { return [x, i]; }).filter(function (a) { return !q || (a[0].phrase + " " + a[0].meaning + " " + a[0].example).toLowerCase().indexOf(q) >= 0; });
+        el.innerHTML = '<section class="x-card"><p class="x-eyebrow">Phrases notebook</p><h2>' + S.notebook.length + " phrases to make your own</h2><p>Hear them, learn the meaning, then review them as flashcards.</p>" +
+          '<div class="x-row"><button class="x-btn" id="ph-review"' + (S.notebook.length ? "" : " disabled") + '>🔁 Review' + (dueN() ? ' (' + dueN() + ' due)' : ' all') + '</button><button class="x-btn x-btn--ghost" id="ph-add" aria-expanded="' + st.open + '">+ Add phrase</button></div>' +
+          '<form class="x-ph-form' + (st.open ? " is-open" : "") + '" id="ph-form"><input id="ph-p" placeholder="Phrase, e.g. Could you hold on a moment?" required /><input id="ph-m" placeholder="Meaning" /><input id="ph-e" placeholder="Example sentence" /><div class="x-row"><button class="x-btn" type="submit">Save phrase</button></div></form></section>' +
+          '<input class="x-ph-search" id="ph-q" type="search" placeholder="🔍 Search your phrases" aria-label="Search phrases" value="' + esc(st.q) + '" />' +
+          '<div class="x-grid" id="ph-list">' + (items.length ? items.map(function (a) { var x = a[0];
+            return '<section class="x-card x-tilt x-ph-card" data-i="' + a[1] + '"><button class="x-ph-del" data-act="del" aria-label="Delete ' + esc(x.phrase) + '">✕</button><p class="x-phrase">' + esc(x.phrase) + "</p>" +
+              (x.meaning ? "<p>" + esc(x.meaning) + "</p>" : "") + (x.example ? "<p><em>“" + esc(x.example) + "”</em></p>" : "") +
+              '<div class="x-row" style="margin-top:12px"><button class="x-btn x-btn--ghost" data-act="say">🔊 Hear it</button>' + aiBtn('<button class="x-btn x-btn--ghost" data-act="ai">🌐 Meaning in my language</button>') + '</div><div class="x-ph-ai" aria-live="polite"></div></section>'; }).join("") : '<p class="fineprint">No phrases match.</p>') + "</div>";
+        var form = el.querySelector("#ph-form");
+        el.querySelector("#ph-add").onclick = function () { st.open = !st.open; form.classList.toggle("is-open", st.open); this.setAttribute("aria-expanded", st.open); if (st.open) el.querySelector("#ph-p").focus(); };
+        form.onsubmit = function (e) { e.preventDefault(); var p = el.querySelector("#ph-p").value.trim(); if (!p) return;
+          if (has(p)) { Z.toast("Already in your notebook"); return; }
+          S.notebook.unshift({ phrase: p, meaning: el.querySelector("#ph-m").value.trim(), example: el.querySelector("#ph-e").value.trim(), due: 0 });
+          if (S.stats.saved.indexOf(p) < 0) S.stats.saved.push(p); st.open = false; Z.toast("Phrase saved"); list(el); };
+        var qi = el.querySelector("#ph-q");
+        qi.oninput = function () { st.q = this.value; var pos = this.selectionStart; list(el); var n = el.querySelector("#ph-q"); n.focus(); n.setSelectionRange(pos, pos); };
+        el.querySelector("#ph-review").onclick = function () { st.mode = "review"; st.r = { q: dueQ(), start: Date.now() }; render(el); };
+        el.querySelector("#ph-list").onclick = function (e) {
+          var b = e.target.closest("[data-act]"); if (!b) return; var card = b.closest("[data-i]"), i = +card.dataset.i, x = S.notebook[i];
+          if (b.dataset.act === "say") Z.speak(x.phrase, 0.9);
+          if (b.dataset.act === "del") { S.notebook.splice(i, 1); var k = S.stats.saved.indexOf(x.phrase); if (k >= 0) S.stats.saved.splice(k, 1); Z.toast("Phrase deleted"); list(el); }
+          if (b.dataset.act === "ai") { var out = card.querySelector(".x-ph-ai"); b.disabled = true; out.textContent = "Thinking…";
+            Z.ai([{ role: "user", content: "Give the meaning of the English phrase '" + x.phrase + "' and one example. " + Z.langNote() + " Return JSON {meaning, example}." }], { json: true })
+              .then(function (o) { out.innerHTML = "<p><b>" + esc(o.meaning || "") + "</b></p>" + (o.example ? "<p><em>“" + esc(o.example) + "”</em></p>" : ""); b.disabled = false; },
+                function (er) { out.textContent = "⚠️ " + er.message; b.disabled = false; }); }
+        };
+      }
+
+      function review(el) {
+        var r = st.r;
+        if (!r.q.length) return done(el);
+        var x = S.notebook[r.q[0]];
+        if (!x) { r.q.shift(); return review(el); }
+        el.innerHTML = '<section class="x-card"><div class="x-row" style="justify-content:space-between"><div><p class="x-eyebrow">Review</p><h2 style="margin:0">' + r.q.length + " left</h2></div><button class=\"x-btn x-btn--ghost\" id=\"rv-exit\">← Back to notebook</button></div>" +
+          '<div class="x-ph-flip" id="rv-card"><div class="x-ph-inner">' +
+          '<div class="x-ph-face"><p class="x-eyebrow">What is the phrase?</p><p class="x-phrase">' + esc(x.meaning || "(no meaning saved)") + "</p>" + (x.example ? "<p><em>“" + esc(blank(x.example, x.phrase)) + "”</em></p>" : "") +
+          '<div class="x-row"><input id="rv-in" placeholder="Say or type the phrase" aria-label="Your answer" /><button class="x-btn x-btn--ghost" id="rv-mic" aria-pressed="false">🎤 Speak</button><button class="x-btn" id="rv-check">Check</button></div></div>' +
+          '<div class="x-ph-face x-ph-back" aria-hidden="true"><p class="x-eyebrow">The phrase</p><div class="x-row" style="margin-top:0"><p class="x-phrase" style="margin:0">' + esc(x.phrase) + '</p><button class="x-btn x-btn--ghost" id="rv-say">🔊</button></div><div id="rv-res"></div>' +
+          (S.key ? '<div class="x-row"><input id="rv-s" placeholder="Use it in a sentence" aria-label="Your sentence" /><button class="x-btn x-btn--ghost" id="rv-ai">✨ Check</button></div><div class="x-ph-ai" id="rv-fb" aria-live="polite"></div>' : "") +
+          '<div class="x-row"><button class="x-btn x-btn--ghost" data-g="2">Again</button><button class="x-btn x-btn--ghost" data-g="6">Good</button><button class="x-btn" data-g="end">Easy</button></div></div></div></div></section>';
+        var $ = function (s) { return el.querySelector(s); }, card = $("#rv-card"), inp = $("#rv-in"), rec = null;
+        $("#rv-exit").onclick = function () { st.mode = "list"; render(el); };
+        $("#rv-say").onclick = function () { Z.speak(x.phrase, 0.9); };
+        $("#rv-mic").onclick = function () { var m = this; if (rec) { rec.stop(); return; }
+          m.setAttribute("aria-pressed", "true"); m.textContent = "⏹ Stop";
+          rec = Z.listen({ continuous: false, onText: function (all) { inp.value = all; }, onEnd: function (fin) { rec = null; m.setAttribute("aria-pressed", "false"); m.textContent = "🎤 Speak"; if (fin) { inp.value = fin; check(); } } }); };
+        $("#rv-check").onclick = check;
+        inp.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); check(); } });
+        function check() {
+          var tw = x.phrase.split(/\s+/).filter(Boolean), said = norm(inp.value), j = 0, got = 0;
+          var hits = tw.map(function (w) { var n = norm(w).join(""); if (!n) return true; for (var k = j; k < said.length; k++) if (said[k] === n) { j = k + 1; got++; return true; } return false; });
+          var valid = tw.filter(function (w) { return norm(w).join(""); }).length || 1, pct = Math.round(got / valid * 100);
+          $("#rv-res").innerHTML = "<p><b>" + pct + "% words matched</b>" + (inp.value.trim() ? " · you said “" + esc(inp.value.trim()) + "”" : "") + '</p><div class="x-sh-words">' + tw.map(function (w, i) { return '<span class="x-sh-w ' + (hits[i] ? "ok" : "miss") + '" style="--i:' + i + '">' + esc(w) + "</span>"; }).join("") + "</div>";
+          card.classList.add("is-flipped"); card.querySelector(".x-ph-face").setAttribute("aria-hidden", "true"); card.querySelector(".x-ph-back").removeAttribute("aria-hidden");
+          Z.speak(x.phrase, 0.9);
+        }
+        var ai = $("#rv-ai");
+        if (ai) ai.onclick = function () { var s = $("#rv-s").value.trim(), fb = $("#rv-fb"); if (!s) return $("#rv-s").focus(); ai.disabled = true; fb.textContent = "Checking…";
+          Z.ai([{ role: "user", content: "Is this a correct, natural use of '" + x.phrase + "'? Sentence: " + s + ". " + Z.langNote() + " Return JSON {ok:boolean, better, why}." }], { json: true })
+            .then(function (o) { fb.innerHTML = "<p>" + (o.ok ? "✅ Natural and correct." : "✏️ Almost there.") + "</p>" + (o.better ? "<p>Better: <b>" + esc(o.better) + "</b></p>" : "") + (o.why ? "<p>" + esc(o.why) + "</p>" : ""); ai.disabled = false; },
+              function (er) { fb.textContent = "⚠️ " + er.message; ai.disabled = false; }); };
+        el.querySelectorAll("[data-g]").forEach(function (b) { b.onclick = function () {
+          var cur = r.q.shift(), g = b.dataset.g;
+          if (g !== "end") r.q.splice(Math.min(+g, r.q.length), 0, cur);
+          if (S.notebook[cur]) { var it = S.notebook[cur]; it.iv = g === "end" ? Math.min(60, (it.iv || 2) * 2) : g === "6" ? Math.max(1, it.iv || 1) : 0; it.due = it.iv ? Date.now() + it.iv * 864e5 : 0; }
+          review(el); }; });
+      }
+
+      function done(el) {
+        var mins = Math.max(1, Math.round((Date.now() - st.r.start) / 60000)); S.stats.seconds += mins * 60; Z.markDay();
+        var cols = ["var(--x-v)", "var(--x-c)", "var(--x-a)", "#34C759"], dots = "";
+        for (var i = 0; i < 28; i++) { var a = i / 28 * 2 * Math.PI, d = 90 + (i % 4) * 40; dots += '<i style="--c:' + cols[i % 4] + ";--x:" + Math.round(Math.cos(a) * d) + "px;--y:" + Math.round(Math.sin(a) * d) + 'px"></i>'; }
+        el.innerHTML = '<section class="x-card" style="text-align:center"><div class="x-ph-burst" aria-hidden="true">' + dots + '</div><p class="x-eyebrow">Round complete</p><h2>🎉 All phrases reviewed!</h2><p>' + mins + " minute" + (mins > 1 ? "s" : "") + " added to today's practice.</p>" +
+          '<div class="x-row" style="justify-content:center"><button class="x-btn" id="rv-again">🔁 Review again</button><button class="x-btn x-btn--ghost" id="rv-back">Back to notebook</button></div></section>';
+        st.mode = "list";
+        el.querySelector("#rv-back").onclick = function () { render(el); };
+        el.querySelector("#rv-again").onclick = function () { st.mode = "review"; st.r = { q: dueQ(), start: Date.now() }; render(el); };
+      }
+
+      Z.tabs.phrases = { render: render };
+      if (S.current === "phrases") Z.showTab("phrases");
+    })();
+    </script>
+    <style>
+      .x-why-hero{font:var(--type-title);font-size:clamp(28px,6vw,44px);line-height:1.1;margin:0 0 12px;color:var(--x-ink)}
+      .x-why-hero span{display:inline-block;opacity:0;transform:translateY(.6em);animation:xWord .6s var(--x-spring) forwards}
+      .x-why-hero .x-g{background:var(--x-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+      @keyframes xWord{to{opacity:1;transform:none}}
+      .x-why-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -4px;padding:6px 4px}
+      .x-why-t{width:100%;min-width:820px;border-collapse:separate;border-spacing:0 6px;font:var(--type-small);color:var(--x-ink2)}
+      .x-why-t th{font:var(--type-tag);text-align:left;color:var(--x-ink2);padding:6px 10px}
+      .x-why-t td{padding:10px;background:var(--x-glass);vertical-align:top}
+      .x-why-t td:first-child{border-radius:var(--r-s) 0 0 var(--r-s);font-weight:var(--weight-medium);color:var(--x-ink)}
+      .x-why-t td:last-child{border-radius:0 var(--r-s) var(--r-s) 0}
+      .x-why-t tbody tr{opacity:0;transform:translateX(-16px);animation:xRow .5s var(--ease-out) forwards}
+      @keyframes xRow{to{opacity:1;transform:none}}
+      .x-why-t tr.x-me td{background:rgba(123,60,255,.18);color:var(--x-ink);border-top:1.5px solid var(--x-v);border-bottom:1.5px solid var(--x-c)}
+      .x-why-t tr.x-me td:first-child{border-left:1.5px solid var(--x-v)}
+      .x-why-t tr.x-me td:last-child{border-right:1.5px solid var(--x-a)}
+      .x-why-t tr.x-me{filter:drop-shadow(0 0 10px rgba(255,77,126,.45))}
+      .x-why-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:16px}
+      .x-why-grid ul{margin:0;padding-left:18px;color:var(--x-ink2)}
+      .x-why-grid li{margin:0 0 8px}
+      @media (prefers-reduced-motion:reduce){.x-why-hero span,.x-why-t tbody tr{animation:none;opacity:1;transform:none}}
+    </style>
+    <script>
+    (function () {
+      var Z = window.Z; if (!Z || !Z.tabs) return;
+      var esc = Z.esc || function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
+      function render(el) {
+        var D = Z.data || window.FLUENT_DATA || {}, rows = D.comparison || [];
+        var words = "Speak English with confidence. Free, for everyone.".split(" ");
+        var hero = words.map(function (w, i) { return '<span class="' + (i >= 4 ? "x-g" : "") + '" style="animation-delay:' + i * 90 + 'ms">' + esc(w) + "</span>"; }).join(" ");
+        var cols = [["app", "App"], ["price", "Price"], ["conversation", "Conversation"], ["corrections", "Corrections"], ["pronunciation", "Pronunciation"], ["browser", "Browser"], ["limits", "Limits"]];
+        var body = rows.map(function (r, i) {
+          var me = r.app === "Fluent";
+          return '<tr class="' + (me ? "x-me" : "") + '" style="animation-delay:' + (300 + i * 110) + 'ms">' + cols.map(function (c) { var v = c[0] === "app" && me ? "Xinglish" : r[c[0]]; return "<td>" + esc(v || "") + "</td>"; }).join("") + "</tr>";
+        }).join("");
+        el.innerHTML = '<section class="x-card"><p class="x-eyebrow">Why Xinglish</p><h2 class="x-why-hero">' + hero + "</h2>" +
+          "<p>Made for everyone: students, job seekers, homemakers, professionals, business owners and seniors, in 23 languages.</p>" +
+          '<div class="x-why-scroll"><table class="x-why-t"><thead><tr>' + cols.map(function (c) { return '<th scope="col">' + c[1] + "</th>"; }).join("") + "</tr></thead><tbody>" + body + "</tbody></table></div>" +
+          '<p class="fineprint">Prices are US list prices, Oct–Nov 2026.</p></section>' +
+          '<div class="x-why-grid"><section class="x-card"><h3>Honest limits</h3><ul>' +
+          "<li>The pronunciation check uses your browser's speech recognition, so it scores words, not individual sounds like ELSA.</li>" +
+          "<li>Progress is saved on your device (and with a code to move phones), not in an account.</li>" +
+          "<li>Free AI keys have daily limits (Groq free is about 1,000 requests a day).</li>" +
+          "<li>Gemini's free tier may use your text to improve Google's products, so don't type private info.</li></ul></section>" +
+          '<section class="x-card"><h3>Get the best from Xinglish</h3><ul>' +
+          "<li>Practise daily, at the same time.</li><li>Speak out loud, even when typing works.</li><li>Have one real conversation with a person each week.</li></ul></section></div>";
+      }
+      Z.tabs.why = { render: render };
+      if (Z.state && Z.state.current === "why" && Z.showTab) Z.showTab("why");
+    })();
+    </script>
+    <style>
+      .x-rp-ov{position:fixed;inset:0;z-index:80;display:flex;align-items:flex-start;justify-content:center;padding:24px var(--gutter);overflow:auto;background:rgba(0,0,0,.55);backdrop-filter:blur(var(--hark-blur))}
+      .x-rp-ov>.x-card{width:100%;max-width:560px;margin:auto 0}
+      .x-rp-rings{display:flex;gap:16px;justify-content:space-around;flex-wrap:wrap;margin:16px 0}
+      .x-rp-ring{text-align:center;font:var(--type-label)}
+      .x-rp-ring svg{display:block;width:88px;height:88px;margin:0 auto 6px;transform:rotate(-90deg)}
+      .x-rp-ring circle{fill:none;stroke-width:8}
+      .x-rp-ring .bg{stroke:var(--stroke-secondary)}
+      .x-rp-ring .fg{stroke:var(--fill-system-green);stroke-linecap:round;transition:stroke-dashoffset 1.1s var(--ease-out)}
+      .x-rp-ring b{display:block;font:var(--type-heading)}
+      .x-rp-list{margin:8px 0 0;padding-left:20px}
+      .x-rp-ph{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 0;border-top:1px solid var(--stroke-secondary)}
+      .x-rp-ph div{flex:1 1 200px}
+      .x-tr-card{border-style:dashed}
+      .x-tr-in{width:100%;min-height:88px;margin-top:12px;padding:12px;border-radius:var(--r-s);border:1px solid var(--stroke-primary);background:transparent;color:inherit;font:var(--type-body)}
+      @media (prefers-reduced-motion: reduce){.x-rp-ring .fg{transition:none}}
+    </style>
+    <script>
+    (function () {
+      var Z = window.Z; if (!Z || !Z.tabs || !Z.tabs.talk) return;
+      var S = Z.state, esc = Z.esc, D = Z.data || {};
+      var LMAP = { Hindi: "hi-IN", Kannada: "kn-IN", Tamil: "ta-IN", Telugu: "te-IN", Malayalam: "ml-IN", Marathi: "mr-IN", Bengali: "bn-IN", Gujarati: "gu-IN", Punjabi: "pa-IN", Urdu: "ur-IN", Odia: "or-IN", Assamese: "as-IN", Spanish: "es-ES", Arabic: "ar-SA", French: "fr-FR", Portuguese: "pt-BR", Chinese: "zh-CN", Japanese: "ja-JP", Korean: "ko-KR", Indonesian: "id-ID", Vietnamese: "vi-VN", Russian: "ru-RU" };
+      function keyCard(host) {
+        var k = document.createElement("div"); k.className = "x-card"; k.style.margin = "10px 0";
+        k.innerHTML = "<p>Add a free key in Settings (2 minutes) to unlock this.</p><button class=\"x-btn\">⚙ Open Settings</button>";
+        k.querySelector("button").onclick = function () { var o = document.querySelector(".x-rp-ov"); if (o) o.remove(); var g = document.getElementById("x-gear"); if (g) g.click(); };
+        host.appendChild(k); k.scrollIntoView({ block: "nearest" });
+      }
+      function savePhrase(p, m, btn) {
+        if (!p) return; if (!S.notebook) S.notebook = [];
+        var has = S.notebook.some(function (x) { return String(x.phrase).toLowerCase() === p.toLowerCase(); });
+        if (!has) S.notebook.unshift({ phrase: p, meaning: m || "", example: "", due: 0 });
+        if (S.stats.saved.indexOf(p) < 0) S.stats.saved.push(p);
+        Z.toast(has ? "Already in your notebook" : "Phrase saved");
+        if (btn) { btn.textContent = "Saved ✓"; btn.disabled = true; }
+      }
+      function scenarioByTitle(t) {
+        var sc = D.scenarios || {}, hit = null;
+        Object.keys(sc).forEach(function (k) { (sc[k] || []).forEach(function (s) { if (!hit && s.title === t) hit = s; }); });
+        return hit;
+      }
+      function ring(label, v) {
+        v = Math.max(0, Math.min(10, parseInt(v, 10) || 0)); var C = 2 * Math.PI * 36;
+        return '<div class="x-rp-ring"><svg viewBox="0 0 88 88" aria-hidden="true"><circle class="bg" cx="44" cy="44" r="36"/><circle class="fg" cx="44" cy="44" r="36" stroke-dasharray="' + C.toFixed(1) + '" stroke-dashoffset="' + C.toFixed(1) + '" data-to="' + (C * (1 - v / 10)).toFixed(1) + '"/></svg><b>' + v + '/10</b>' + label + "</div>";
+      }
+      function report(el, btn) {
+        var log = el.querySelector("#t-log"); if (!log) return;
+        if (!S.key) { keyCard(log); return; }
+        var hist = [];
+        log.querySelectorAll(".x-bub").forEach(function (b) { hist.push({ role: b.classList.contains("x-bub--me") ? "user" : "assistant", content: b.textContent }); });
+        if (!hist.some(function (m) { return m.role === "user"; })) { Z.toast("Say a few lines first"); return; }
+        btn.disabled = true; btn.textContent = "Writing your report…";
+        Z.ai(hist.concat([{ role: "user", content: "Review the learner's messages in this conversation. " + Z.langNote() + " Return only JSON {fluency, grammar, vocabulary (integers 1-10), top_mistakes:[3 short strings], useful_phrases:[{phrase, meaning}] (5)}." }]), { json: true })
+          .then(function (r) { show(el, r || {}); }, function (e) { Z.toast("⚠️ " + e.message); })
+          .then(function () { btn.disabled = false; btn.textContent = "End & get report"; });
+      }
+      function show(el, r) {
+        var title = (el.querySelector(".x-chat-top h2") || {}).textContent || "";
+        var ov = document.createElement("div"); ov.className = "x-rp-ov"; ov.setAttribute("role", "dialog"); ov.setAttribute("aria-modal", "true"); ov.setAttribute("aria-label", "Conversation report");
+        var ms = (r.top_mistakes || []).slice(0, 3), ps = (r.useful_phrases || []).slice(0, 5);
+        ov.innerHTML = '<section class="x-card"><p class="x-eyebrow">Your report</p><h2>' + esc(title || "Conversation") + "</h2>" +
+          '<div class="x-rp-rings">' + ring("Fluency", r.fluency) + ring("Grammar", r.grammar) + ring("Vocabulary", r.vocabulary) + "</div>" +
+          (ms.length ? "<h3>Top mistakes</h3><ul class=\"x-rp-list\">" + ms.map(function (m) { return "<li>" + esc(m) + "</li>"; }).join("") + "</ul>" : "") +
+          (ps.length ? '<h3 style="margin-top:16px">Useful phrases</h3>' + ps.map(function (p, i) { return '<div class="x-rp-ph"><div><b>' + esc(p.phrase) + "</b><br><span>" + esc(p.meaning) + '</span></div><button class="x-say" data-say="' + i + '" aria-label="Hear phrase">🔊</button><button class="x-btn x-btn--ghost" data-save="' + i + '">Save</button></div>'; }).join("") : "") +
+          '<div class="x-row" style="margin-top:16px"><button class="x-btn" id="rp-again">Practise again</button><button class="x-btn x-btn--ghost" id="rp-close">Close</button></div></section>';
+        document.body.appendChild(ov);
+        requestAnimationFrame(function () { requestAnimationFrame(function () { ov.querySelectorAll(".fg").forEach(function (c) { c.style.strokeDashoffset = c.dataset.to; }); }); });
+        ov.querySelectorAll("[data-say]").forEach(function (b) { b.onclick = function () { Z.speak(ps[+b.dataset.say].phrase, 0.9); }; });
+        ov.querySelectorAll("[data-save]").forEach(function (b) { b.onclick = function () { var p = ps[+b.dataset.save]; savePhrase(p.phrase, p.meaning, b); }; });
+        function close() { ov.remove(); document.removeEventListener("keydown", esc2); }
+        function esc2(e) { if (e.key === "Escape") close(); }
+        document.addEventListener("keydown", esc2);
+        ov.querySelector("#rp-close").onclick = close;
+        ov.querySelector("#rp-again").onclick = function () { close(); var s = scenarioByTitle(title); S.pendingScenario = s ? s.id : null; Z.tabs.talk.render(el); };
+        ov.querySelector("#rp-close").focus();
+      }
+      function translator(el) {
+        var lang = LMAP[S.lang] || "en-IN", rec = null;
+        el.innerHTML = '<section class="x-card"><div class="x-chat-top"><button class="x-btn x-btn--ghost" id="tr-back" aria-label="Back to scenarios">← Back</button><h2>🌐 Say it in my language</h2></div>' +
+          "<p>Speak or type in " + esc(S.lang) + ". You get the natural English to say.</p>" +
+          '<textarea class="x-tr-in" id="tr-in" aria-label="What you want to say"></textarea>' +
+          '<div class="x-row" style="margin-top:12px"><button class="x-mic" id="tr-mic" aria-label="Speak in ' + esc(S.lang) + '">🎤</button><button class="x-btn" id="tr-go">Translate</button></div><div id="tr-out" aria-live="polite"></div></section>';
+        var inp = el.querySelector("#tr-in"), mic = el.querySelector("#tr-mic"), out = el.querySelector("#tr-out");
+        el.querySelector("#tr-back").onclick = function () { if (rec) rec.stop(); S.pendingScenario = null; Z.tabs.talk.render(el); };
+        mic.onclick = function () {
+          if (rec) { rec.stop(); return; }
+          var SR = window.SpeechRecognition || window.webkitSpeechRecognition; if (!SR) { Z.toast("Voice input is not supported here. Please type."); return; }
+          rec = new SR(); rec.lang = lang; rec.interimResults = true; rec.continuous = false;
+          rec.onresult = function (e) { var t = ""; for (var i = 0; i < e.results.length; i++) t += e.results[i][0].transcript; inp.value = t; };
+          rec.onend = function () { rec = null; mic.classList.remove("is-on"); mic.setAttribute("aria-pressed", "false"); };
+          rec.onerror = function () { Z.toast("Could not hear you. Try again or type."); };
+          mic.classList.add("is-on"); mic.setAttribute("aria-pressed", "true"); try { rec.start(); } catch (e) { rec = null; }
+        };
+        el.querySelector("#tr-go").onclick = function () {
+          var t = inp.value.trim(), go = this; if (!t) { inp.focus(); return; }
+          out.innerHTML = ""; if (!S.key) { keyCard(out); return; }
+          go.disabled = true; go.textContent = "Translating…";
+          Z.ai([{ role: "user", content: "The learner speaks " + S.lang + ". Translate what they want to say into natural spoken English. Text: " + t + ". Return only JSON {english, simple_alt, explain} where english is natural English, simple_alt a simpler version, explain a short note in " + S.lang + " about any key words." }], { json: true })
+            .then(function (r) {
+              var en = String(r.english || ""), sa = String(r.simple_alt || "");
+              out.innerHTML = '<div class="x-card" style="margin-top:14px"><p class="x-eyebrow">Say it like this</p><p class="x-phrase">' + esc(en) + ' <button class="x-say" data-s="en" aria-label="Hear it">🔊</button></p>' +
+                (sa ? "<p><b>Simpler:</b> " + esc(sa) + ' <button class="x-say" data-s="sa" aria-label="Hear simpler version">🔊</button></p>' : "") +
+                (r.explain ? "<p>💡 " + esc(r.explain) + "</p>" : "") +
+                '<div class="x-row" style="margin-top:12px"><button class="x-btn" id="tr-save">Save phrase</button>' + (Z.shadowPractice ? '<button class="x-btn x-btn--ghost" id="tr-prac">Practise saying it</button>' : "") + "</div></div>";
+              out.querySelectorAll("[data-s]").forEach(function (b) { b.onclick = function () { Z.speak(b.dataset.s === "en" ? en : sa, 0.9); }; });
+              out.querySelector("#tr-save").onclick = function () { savePhrase(en, t, this); };
+              var pr = out.querySelector("#tr-prac"); if (pr) pr.onclick = function () { Z.shadowPractice(en); };
+            }, function (e) { out.innerHTML = '<p class="fineprint">⚠️ ' + esc(e.message) + "</p>"; })
+            .then(function () { go.disabled = false; go.textContent = "Translate"; });
+        };
+      }
+      function enhance(el) {
+        var grid = el.querySelector(".x-sc-grid");
+        if (grid && !grid.querySelector(".x-tr-card")) {
+          var c = document.createElement("button"); c.className = "x-card x-tilt x-tr-card";
+          c.innerHTML = "<h3>🌐 Say it in my language</h3><p>Speak in " + esc(S.lang) + ", get natural English.</p>";
+          c.onclick = function () { translator(el); };
+          grid.insertBefore(c, grid.firstChild);
+        }
+        el.querySelectorAll("button[disabled]").forEach(function (b) {
+          if (b.textContent.indexOf("Report") === 0 && b.textContent.indexOf("coming soon") > 0) {
+            b.disabled = false; b.removeAttribute("style"); b.className = "x-btn"; b.textContent = "End & get report";
+            b.onclick = function () { report(el, b); };
+          }
+        });
+      }
+      var orig = Z.tabs.talk.render, watched = [];
+      Z.tabs.talk.render = function (el) {
+        orig.apply(this, arguments); enhance(el);
+        if (watched.indexOf(el) < 0) { watched.push(el); new MutationObserver(function () { enhance(el); }).observe(el, { childList: true }); }
+      };
+      if (S.current === "talk") Z.showTab("talk");
+    })();
+    </script>
+    <script>
+      if ("serviceWorker" in navigator && location.protocol === "https:") {
+        window.addEventListener("load", function () { navigator.serviceWorker.register("sw.js").catch(function () {}); });
+      }
+    </script>
+  <script>
+/* Gemini model fix: gemini-2.5-flash is closed to new users (Nov 2026). Use 3.8 Flash, fall back to 3.5 Flash-Lite. */
+(function () {
+  var Z = window.Z; if (!Z || !Z.ai) return;
+  var S = Z.state;
+  var MAIN = "gemini-3.8-flash", BACKUP = "gemini-3.5-flash-lite";
+  function fixModel() {
+    if (!S || !S.models) return;
+    var m = String(S.models.gemini || "");
+    if (!m || /^gemini-2\.5-flash$|^gemini-2\.5-pro$|^gemini-1\./.test(m)) S.models.gemini = MAIN;
+  }
+  fixModel();
+  var orig = Z.ai;
+  Z.ai = function (messages, opt) {
+    fixModel();
+    return orig(messages, opt).catch(function (e) {
+      if (S && S.provider === "gemini" && /Model not found|404/.test(e.message) && S.models.gemini !== BACKUP) {
+        S.models.gemini = BACKUP;
+        var box = document.querySelector("#s-model"); if (box) box.value = BACKUP;
+        return orig(messages, opt);
+      }
+      throw e;
+    });
+  };
+  var mo = new MutationObserver(function () { var box = document.querySelector("#s-model"); if (box && /gemini-2\.5-flash$/.test(box.value)) { fixModel(); box.value = S.models.gemini; } });
+  mo.observe(document.body, { childList: true, subtree: true });
+})();
+</script>
+
+<script>
+/* Busy-model fix: on Gemini/Groq 503, 500 or 429, wait and retry; for Gemini, switch to the lighter model for that reply. */
+(function () {
+  var Z = window.Z; if (!Z || !Z.ai) return;
+  var S = Z.state, LITE = "gemini-3.5-flash-lite";
+  var busy = /\b(503|500|502|504)\b|high demand|overloaded|unavailable|Too many requests/i;
+  var orig = Z.ai;
+  function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+  Z.ai = function (messages, opt) {
+    return orig(messages, opt).catch(function (e) {
+      if (!busy.test(e.message || "")) throw e;
+      return wait(1500).then(function () {
+        if (S.provider === "gemini" && S.models.gemini !== LITE) {
+          var keep = S.models.gemini; S.models.gemini = LITE;
+          return orig(messages, opt).then(function (r) { S.models.gemini = keep; return r; }, function (e2) { S.models.gemini = keep; throw e2; });
+        }
+        return orig(messages, opt);
+      }).catch(function (e3) {
+        if (busy.test(e3.message || "")) throw new Error("The AI is very busy right now. Please wait a minute and try again" + (S.provider === "gemini" ? ", or switch to Groq in Settings." : "."));
+        throw e3;
+      });
+    });
+  };
+})();
+</script>
+
+<style>
+  /* v2 layout fixes */
+  html,body{overflow-x:clip}
+  .x-wrap,.x-panel,.x-panel>*,.x-card,.x-grid>*{min-width:0}
+  .page>.x-wrap{width:100%;max-width:100%;box-sizing:border-box}
+  .x-panel{width:100%;max-width:100%}
+  .x-why-scroll{max-width:100%}
+  .x-chat-bar input,.x-chat-bar{min-width:0}
+  .x-chat-top h2{flex:1 1 180px;min-width:0;overflow-wrap:break-word}
+  .x-sx-tile{background:rgba(255,255,255,.07)!important;border:1px solid var(--x-line);color:var(--x-ink)}
+  .x-sx-tile b,.x-sx-tile b span{color:var(--x-ink)}
+  .x-sx-tile small{color:var(--x-ink2)!important}
+  .x-sx-ta,.x-tr-in{background:rgba(255,255,255,.06)!important;color:var(--x-ink)!important;border:1px solid var(--x-line)!important}
+  .x-sx-ta::placeholder,.x-tr-in::placeholder{color:var(--x-ink2)}
+  .x-rp-ring .bg{stroke:rgba(255,255,255,.14)}
+  /* v2 features */
+  .z2-streak{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+  .z2-fire{font-size:44px;line-height:1}
+  .z2-streak b{font-size:34px;display:block;line-height:1.1}
+  .z2-week{display:flex;gap:8px;margin-left:auto}
+  .z2-week span{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;border:1px solid var(--x-line);font:var(--type-small);color:var(--x-ink2)}
+  .z2-week span.on{background:var(--x-grad);border-color:transparent;color:#fff;font-weight:600}
+  .x-segs li.z2-go{cursor:pointer;min-height:var(--tap);align-items:center}
+  .x-segs li.z2-go span:last-child::after{content:" →";opacity:.7}
+  .z2-mis p{margin:6px 0}
+  .z2-mis s{color:var(--x-c)} .z2-mis ins{color:#7CE3A6;text-decoration:none;font-weight:600}
+  .z2-hf{min-height:40px;padding:0 14px;border-radius:var(--r-pill);border:1px solid var(--x-line);background:rgba(255,255,255,.06);color:var(--x-ink);font:var(--type-small);cursor:pointer}
+  .z2-hf[aria-pressed="true"]{background:var(--x-grad);border-color:transparent;font-weight:600}
+  .z2-cs textarea{width:100%;min-height:80px;margin-top:10px;box-sizing:border-box;padding:10px 12px;border-radius:var(--r-s);border:1px solid var(--x-line);background:rgba(255,255,255,.06);color:var(--x-ink);font:var(--type-body)}
+  .z2-cmp{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+</style>
+<script>
+/* Xinglish v2: streak, mistake bank, hands-free talk, own situations, record & compare, smarter review */
+(function () {
+  var Z = window.Z; if (!Z || !Z.tabs) return;
+  var S = Z.state, D = Z.data || window.FLUENT_DATA || {}, esc = Z.esc;
+  if (!Array.isArray(S.mistakes)) S.mistakes = [];
+  function key(d) { return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate(); }
+  function streak() {
+    var set = {}; (S.stats.days || []).forEach(function (k) { set[k] = 1; });
+    var d = new Date(), n = 0; if (!set[key(d)]) d.setDate(d.getDate() - 1);
+    while (set[key(d)]) { n++; d.setDate(d.getDate() - 1); }
+    return n;
+  }
+  function week() {
+    var set = {}, out = [], d = new Date(); (S.stats.days || []).forEach(function (k) { set[k] = 1; });
+    d.setDate(d.getDate() - 6);
+    for (var i = 0; i < 7; i++) { out.push('<span class="' + (set[key(d)] ? "on" : "") + '" title="' + d.toDateString() + '">' + "SMTWTFS"[d.getDay()] + "</span>"); d.setDate(d.getDate() + 1); }
+    return out.join("");
+  }
+
+  /* collect mistakes from Talk feedback */
+  var aiPrev = Z.ai;
+  Z.ai = function (messages, opt) {
+    var talk = messages && messages[0] && messages[0].role === "system" && /conversation partner/.test(messages[0].content);
+    return aiPrev(messages, opt).then(function (r) {
+      if (talk && r && Array.isArray(r.mistakes)) r.mistakes.forEach(function (m) {
+        if (!m || !m.wrong || !m.right) return;
+        if (S.mistakes.some(function (x) { return x.wrong.toLowerCase() === String(m.wrong).toLowerCase(); })) return;
+        S.mistakes.unshift({ wrong: String(m.wrong), right: String(m.right), why: String(m.why || ""), t: Date.now() });
+        S.mistakes = S.mistakes.slice(0, 60);
+      });
+      return r;
+    });
+  };
+
+  /* TODAY: streak, week, clickable steps, mistake bank */
+  var todayPrev = Z.tabs.today.render;
+  var GO = ["shadow", "shadow", "sixty", "phrases"];
+  Z.tabs.today.render = function (el) {
+    todayPrev.apply(this, arguments);
+    var n = streak();
+    var card = document.createElement("section"); card.className = "x-card x-tilt";
+    card.innerHTML = '<div class="z2-streak"><span class="z2-fire" aria-hidden="true">' + (n ? "🔥" : "🌱") + '</span><div><b>' + n + " day" + (n === 1 ? "" : "s") + '</b><span style="color:var(--x-ink2)">' + (n ? "practice streak. Keep it going today!" : "Start your streak today.") + '</span></div><div class="z2-week" aria-label="Last 7 days">' + week() + "</div></div>";
+    var hero = el.querySelector(".x-hero"); if (hero) hero.insertAdjacentElement("afterend", card); else el.prepend(card);
+    el.querySelectorAll(".x-segs li").forEach(function (li, i) {
+      li.classList.add("z2-go"); li.setAttribute("role", "button"); li.tabIndex = 0;
+      li.setAttribute("aria-label", "Open " + ["Listen", "Shadow", "Speak", "Phrases"][i]);
+      li.onclick = function () { if (!S.session.running && S.session.elapsed < 1200) { var b = document.getElementById("x-start"); if (b) b.click(); } Z.showTab(GO[i]); };
+      li.onkeydown = function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); li.click(); } };
+    });
+    if (S.mistakes.length) {
+      var m = document.createElement("section"); m.className = "x-card x-tilt z2-mis";
+      m.innerHTML = '<p class="x-eyebrow">My mistake bank · ' + S.mistakes.length + "</p><h3 style=\"margin:0 0 6px\">Fix these and you'll sound fluent</h3>" +
+        S.mistakes.slice(0, 3).map(function (x, i) { return "<p><s>" + esc(x.wrong) + "</s> → <ins>" + esc(x.right) + "</ins>" + (x.why ? '<br><small style="color:var(--x-ink2)">' + esc(x.why) + "</small>" : "") + '</p><div class="x-row" style="margin:4px 0 10px"><button class="x-btn x-btn--ghost" data-mh="' + i + '">🔊 Hear</button><button class="x-btn" data-mp="' + i + '">🎯 Practise saying it</button></div>'; }).join("");
+      m.querySelectorAll("[data-mh]").forEach(function (b) { b.onclick = function () { Z.speak(S.mistakes[+b.dataset.mh].right, 0.9); }; });
+      m.querySelectorAll("[data-mp]").forEach(function (b) { b.onclick = function () { Z.shadowPractice(S.mistakes[+b.dataset.mp].right); }; });
+      var grid = el.querySelector(".x-grid"); if (grid) grid.insertAdjacentElement("beforebegin", m); else el.appendChild(m);
+    }
+  };
+
+  /* TALK: hands-free voice conversation + your own situation */
+  function waitQuiet(cb, guard) {
+    var calm = 0, tries = 0;
+    (function poll() {
+      if (!guard()) return;
+      var sp = false; try { sp = speechSynthesis.speaking || speechSynthesis.pending; } catch (e) {}
+      calm = sp ? 0 : calm + 1; tries++;
+      if (calm >= 2 || tries > 200) cb(); else setTimeout(poll, 300);
+    })();
+  }
+  function setupChat(panel) {
+    var log = panel.querySelector("#t-log"), top = panel.querySelector(".x-chat-top"), mic = panel.querySelector("#t-mic"), inp = panel.querySelector("#t-in");
+    if (!log || !top || !mic || panel.querySelector("#z2-hf")) return;
+    var btn = document.createElement("button"); btn.className = "z2-hf"; btn.id = "z2-hf";
+    function paint() { btn.setAttribute("aria-pressed", String(!!S.handsFree)); btn.textContent = S.handsFree ? "🎧 Hands-free on" : "🎧 Hands-free"; }
+    paint(); top.appendChild(btn);
+    var alive = function () { return document.body.contains(log) && S.handsFree && !!S.key; };
+    function listenNow() { if (alive() && !mic.classList.contains("is-on") && !panel.querySelector(".x-dots")) mic.click(); }
+    btn.onclick = function () { S.handsFree = !S.handsFree; paint(); if (S.handsFree) { Z.toast("Hands-free on: just talk. I reply, then listen again."); waitQuiet(listenNow, alive); } else if (mic.classList.contains("is-on")) mic.click(); };
+    var wasOn = false;
+    new MutationObserver(function () {
+      var on = mic.classList.contains("is-on");
+      if (wasOn && !on && S.handsFree) {
+        setTimeout(function () { if (inp.value.trim()) panel.querySelector("#t-send").click(); else Z.toast("Didn't catch that. Tap 🎤 to talk."); }, 150);
+      }
+      wasOn = on;
+    }).observe(mic, { attributes: true, attributeFilter: ["class"] });
+    new MutationObserver(function (list) {
+      list.forEach(function (m) { m.addedNodes.forEach(function (n) { if (n.classList && n.classList.contains("x-bub--ai") && S.handsFree && !/^⚠️/.test(n.textContent)) waitQuiet(listenNow, alive); }); });
+    }).observe(log, { childList: true });
+  }
+  function setupPicker(panel) {
+    var grid = panel.querySelector(".x-sc-grid"); if (!grid || grid.querySelector(".z2-cs")) return;
+    var c = document.createElement("div"); c.className = "x-card x-tilt z2-cs";
+    c.innerHTML = '<h3 style="margin:0">✍️ Your own situation</h3><p style="margin:6px 0 0">Any real moment: talking to your child\'s teacher, a bank manager, a customer…</p><textarea id="z2-cs-in" placeholder="e.g. I want to ask my landlord to fix the water leak"></textarea><div class="x-row" style="margin-top:10px"><button class="x-btn" id="z2-cs-go">Start practice</button></div>';
+    var tr = grid.querySelector(".x-tr-card"); if (tr) tr.insertAdjacentElement("afterend", c); else grid.insertBefore(c, grid.firstChild);
+    c.querySelector("#z2-cs-go").onclick = function () {
+      var t = c.querySelector("#z2-cs-in").value.trim(); if (!t) { c.querySelector("#z2-cs-in").focus(); return; }
+      D.scenarios = D.scenarios || {}; D.scenarios.common = D.scenarios.common || [];
+      var sc = { id: "own-" + Date.now(), title: t.length > 60 ? t.slice(0, 57) + "…" : t, role: "the other person in this situation (" + t + ")", opener: "Okay, let's practise this. I'll play the other person. You start, I'm listening!" };
+      D.scenarios.common.push(sc); S.pendingScenario = sc.id; Z.showTab("talk");
+    };
+  }
+
+  /* SHADOW: record your voice and compare with the native voice */
+  function setupShadow(panel) {
+    var tgt = panel.querySelector("#sh-target"); if (!tgt || panel.querySelector("#z2-rec")) return;
+    var row = panel.querySelector("#sh-listen") && panel.querySelector("#sh-listen").parentNode; if (!row) return;
+    var wrap = document.createElement("div"); wrap.className = "z2-cmp";
+    wrap.innerHTML = '<button class="x-btn x-btn--ghost" id="z2-rec">🎙️ Record & compare</button><span id="z2-cmp-out"></span>';
+    row.insertAdjacentElement("afterend", wrap);
+    var btn = wrap.querySelector("#z2-rec"), out = wrap.querySelector("#z2-cmp-out"), mr = null, stopT = null;
+    btn.onclick = function () {
+      if (mr) { mr.stop(); return; }
+      if (!navigator.mediaDevices || !window.MediaRecorder) { Z.toast("Recording is not supported in this browser."); return; }
+      navigator.mediaDevices.getUserMedia({ audio: true }).then(function (stream) {
+        var chunks = []; mr = new MediaRecorder(stream);
+        mr.ondataavailable = function (e) { if (e.data.size) chunks.push(e.data); };
+        mr.onstop = function () {
+          clearTimeout(stopT); stream.getTracks().forEach(function (t) { t.stop(); }); mr = null; btn.textContent = "🎙️ Record again";
+          var url = URL.createObjectURL(new Blob(chunks, { type: chunks[0] && chunks[0].type || "audio/webm" })), a = new Audio(url);
+          out.innerHTML = '<button class="x-btn" id="z2-mine">▶ My voice</button><button class="x-btn x-btn--ghost" id="z2-native">🔊 Native</button>';
+          out.querySelector("#z2-mine").onclick = function () { try { speechSynthesis.cancel(); } catch (e) {} a.currentTime = 0; a.play(); };
+          out.querySelector("#z2-native").onclick = function () { a.pause(); Z.speak(tgt.textContent, 0.95); };
+          a.play().catch(function () {});
+        };
+        mr.start(); btn.textContent = "⏹ Stop recording"; out.textContent = "Recording… say the line";
+        stopT = setTimeout(function () { if (mr) mr.stop(); }, 12000);
+      }, function () { Z.toast("Please allow the microphone to record."); });
+    };
+  }
+  var panel = document.getElementById("x-panel");
+  if (panel) new MutationObserver(function () { setupChat(panel); setupPicker(panel); setupShadow(panel); }).observe(panel, { childList: true, subtree: true });
+
+  /* Progress code: also restore voice, speed, AI model, mistakes */
+  document.addEventListener("click", function (e) {
+    if (!e.target || e.target.id !== "s-load") return;
+    var o = null;
+    try { o = JSON.parse(decodeURIComponent(escape(atob(document.getElementById("s-code").value.trim())))); } catch (err) { return; }
+    setTimeout(function () {
+      ["voice", "rate", "llm", "mistakes", "handsFree"].forEach(function (k) { if (k in o) S[k] = o[k]; });
+      if (Z.pickVoice) Z.pickVoice();
+      var v = document.getElementById("s-voice"); if (v && S.voice) v.value = S.voice;
+      var r = document.getElementById("s-rate"); if (r && S.rate) r.value = S.rate;
+    }, 0);
+  }, true);
+  if (S.current === "today") Z.showTab("today");
+})();
+</script>
+
+</body>
+</html>
