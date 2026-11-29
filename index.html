@@ -10,6 +10,12 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="apple-mobile-web-app-title" content="Xinglish" />
     <link rel="apple-touch-icon" href="xinglish-logo.png" />
+    <script>
+      /* app manifest for "Add to Home screen" on the real site (e.g. GitHub Pages), not in Hark previews */
+      if (location.protocol === "https:" && !/hark/i.test(location.hostname)) {
+        var xm = document.createElement("link"); xm.rel = "manifest"; xm.href = "manifest.webmanifest"; document.head.appendChild(xm);
+      }
+    </script>
     <meta name="description" content="Xinglish: free English speaking coach for everyone, with an AI partner, pronunciation practice and explanations in your language." />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -1164,7 +1170,7 @@
     })();
     </script>
     <script>
-      if ("serviceWorker" in navigator && location.protocol === "https:") {
+      if ("serviceWorker" in navigator && location.protocol === "https:" && !/hark/i.test(location.hostname)) {
         window.addEventListener("load", function () { navigator.serviceWorker.register("sw.js").catch(function () {}); });
       }
     </script>
@@ -1414,6 +1420,100 @@
     }, 0);
   }, true);
   if (S.current === "today") Z.showTab("today");
+})();
+</script>
+
+<style>
+  /* guided session: floating pill + step hints */
+  .x-pill{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:30;display:flex;align-items:center;gap:6px;max-width:calc(100% - 16px);box-sizing:border-box;padding:4px 4px 4px 14px;border-radius:var(--r-pill);background:rgba(30,17,71,.94);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid var(--x-line);box-shadow:0 8px 24px rgba(0,0,0,.35);color:var(--x-ink);font:var(--type-label);white-space:nowrap}
+  .x-pill[hidden]{display:none}
+  .x-pill__now{display:flex;align-items:center;gap:8px;min-width:0;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
+  .x-pill__now::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--x-grad)}
+  .x-pill.is-paused .x-pill__now::before{background:var(--x-ink2)}
+  .x-pill button{flex:none;min-height:40px;padding:0 14px;border-radius:var(--r-pill);border:1px solid var(--x-line);background:rgba(255,255,255,.07);color:var(--x-ink);font:var(--type-small);font-weight:600;cursor:pointer}
+  .x-pill button.x-pill__today{background:var(--x-grad);border-color:transparent;color:#fff}
+  .x-guide-hint{margin:12px 0 8px;padding:10px 14px;border-radius:var(--r-s);background:rgba(255,178,63,.13);border:1px solid rgba(255,178,63,.45);color:var(--x-ink);font:var(--type-label)}
+  .x-guide{box-shadow:0 0 0 3px var(--x-a)!important}
+  @media (prefers-reduced-motion:no-preference){.x-guide{animation:x-guide-pulse 1.6s ease-in-out infinite}}
+  @keyframes x-guide-pulse{50%{box-shadow:0 0 0 6px rgba(255,178,63,.35)}}
+  @media (max-width:640px){
+    .x-pill{bottom:calc(80px + env(safe-area-inset-bottom,0px))}
+    body.x-sess .x-wrap{padding-bottom:calc(180px + env(safe-area-inset-bottom,0px))}
+    body.x-sess .x-toast{bottom:calc(140px + env(safe-area-inset-bottom,0px))}
+  }
+  @media (max-width:380px){.x-pill{gap:4px;padding-left:10px}.x-pill button{padding:0 10px}}
+</style>
+<script>
+/* Guided session: open each step's tab, floating session pill, step hints */
+(function () {
+  var Z = window.Z; if (!Z || !Z.tabs) return;
+  var S = Z.state, TOTAL = 1200;
+  var NAMES = ["Listen", "Shadow", "Speak", "Phrases"], GO = ["shadow", "shadow", "sixty", "phrases"];
+  var HINT = [
+    { sel: ["#sh-listen"], t: "👂 Step 1 · Tap Listen and just hear it. No need to speak yet." },
+    { sel: ["#sh-mic", "#sh-listen"], t: "🗣️ Step 2 · Tap Listen, then say the line right after it." },
+    { sel: ["#sx-go"], t: "🎙️ Step 3 · Tap Start and talk about the topic for 60 seconds." },
+    { sel: [], t: "✨ Step 4 · Hear a few phrases, say each one out loud, and save the useful ones." }
+  ];
+  function seg() { return Math.min(3, Math.floor(S.session.elapsed / 300)); }
+  function active() { return S.session.running || (S.session.elapsed > 0 && S.session.elapsed < TOTAL); }
+  function fmt(s) { s = Math.max(0, Math.round(s)); return Math.floor(s / 60) + ":" + ("0" + (s % 60)).slice(-2); }
+
+  var toastPrev = Z.toast;
+  Z.toast = function (t) { if (t === "20 minutes done! 🎉") t = "Session done! 🎉"; return toastPrev.call(this, t); };
+
+  function guide() {
+    var panel = document.getElementById("x-panel"); if (!panel) return;
+    var want = S.session.running && S.session.elapsed < TOTAL && S.current === GO[seg()] ? seg() : -1;
+    var h = panel.querySelector(".x-guide-hint");
+    if (h && +h.dataset.step !== want) { h.remove(); h = null; panel.querySelectorAll(".x-guide").forEach(function (n) { n.classList.remove("x-guide"); }); }
+    if (want < 0 || h) return;
+    var cfg = HINT[want], btn = null;
+    for (var i = 0; i < cfg.sel.length && !btn; i++) btn = panel.querySelector(cfg.sel[i]);
+    var hint = document.createElement("p"); hint.className = "x-guide-hint"; hint.dataset.step = want; hint.setAttribute("role", "note"); hint.textContent = cfg.t;
+    if (btn) { btn.classList.add("x-guide"); var row = btn.closest(".x-row") || btn; row.parentNode.insertBefore(hint, row); }
+    else { var card = panel.querySelector(".x-card"); if (card) card.insertBefore(hint, card.children[1] || null); else panel.prepend(hint); }
+  }
+  function openStep(i) { if (S.current !== GO[i]) Z.showTab(GO[i]); guide(); }
+
+  /* Start / Resume on Today opens the current step */
+  document.addEventListener("click", function (e) {
+    if (!e.isTrusted || !e.target.closest || !e.target.closest("#x-start")) return;
+    if (S.session.running) openStep(seg());
+  });
+
+  /* floating pill */
+  var pill = document.createElement("div");
+  pill.className = "x-pill"; pill.hidden = true; pill.setAttribute("role", "region"); pill.setAttribute("aria-label", "Guided session");
+  pill.innerHTML = '<span class="x-pill__now" id="x-pill-now"></span><button type="button" id="x-pill-pause">Pause</button><button type="button" class="x-pill__today" id="x-pill-today">Today</button>';
+  document.body.appendChild(pill);
+  var now = pill.querySelector("#x-pill-now"), pause = pill.querySelector("#x-pill-pause");
+  pause.onclick = function () {
+    var b = document.getElementById("x-start");
+    if (b) b.click(); else { S.session.running = !S.session.running; if (S.session.running) Z.markDay(); }
+    update();
+  };
+  pill.querySelector("#x-pill-today").onclick = function () { Z.showTab("today"); };
+
+  var prev = S.session.elapsed;
+  function update() {
+    var cur = S.session.elapsed, on = active();
+    if (cur > prev && Math.floor(cur / 300) > Math.floor(prev / 300)) {
+      if (cur >= TOTAL) { Z.markDay(); if (Z.persist) Z.persist(); }
+      else if (S.session.running) openStep(seg());
+    }
+    prev = cur;
+    document.body.classList.toggle("x-sess", on);
+    pill.hidden = !on;
+    if (on) {
+      now.textContent = NAMES[seg()] + " · " + fmt(300 - (cur % 300));
+      pause.textContent = S.session.running ? "Pause" : "Resume";
+      pill.classList.toggle("is-paused", !S.session.running);
+    }
+    guide();
+  }
+  setInterval(update, 250);
+  update();
 })();
 </script>
 

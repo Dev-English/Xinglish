@@ -1,0 +1,17 @@
+{
+  "name": "Xinglish",
+  "short_name": "Xinglish",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#1E1147",
+  "background_color": "#1E1147",
+  "icons": [
+    {
+      "src": "xinglish-logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
